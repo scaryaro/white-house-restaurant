@@ -30,7 +30,7 @@ async function parse(res: Response) {
 }
 
 function refresh() {
-  refreshing ??= fetch(`${BASE}/admin/auth/refresh`, { method: 'POST', headers: { 'X-Requested-With': 'whitehouse' }, credentials: 'same-origin' })
+  refreshing ??= timedFetch(`${BASE}/admin/auth/refresh`, { method: 'POST', headers: { 'X-Requested-With': 'whitehouse' }, credentials: 'same-origin' })
     .then((r) => r.ok).catch(() => false).finally(() => setTimeout(() => (refreshing = null), 0));
   return refreshing;
 }
@@ -70,8 +70,9 @@ export function upload<T = any>(path: string, form: FormData, onProgress?: (pct:
 /** Server-component fetch (SSR + ISR). Returns null if the API is unreachable so pages still render. */
 export async function serverGet<T>(path: string, revalidate = 30): Promise<T | null> {
   try {
-    const base = process.env.INTERNAL_API_URL || 'http://localhost:4000';
-    const res = await fetch(`${base}/api/v1${path}`, { next: { revalidate } });
+    const base = process.env.INTERNAL_API_URL || 'http://127.0.0.1:4000';
+    // A hung API must not hang the page render.
+    const res = await fetch(`${base}/api/v1${path}`, { next: { revalidate }, signal: AbortSignal.timeout(8_000) });
     return res.ok ? ((await res.json()) as T) : null;
   } catch { return null; }
 }

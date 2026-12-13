@@ -3,41 +3,49 @@
 @tailwind utilities;
 
 :root {
-  --bg: 8 13 24; --surface: 15 23 42; --raised: 24 35 54; --ink: 241 245 249; --muted: 148 163 184;
-  --line: 226 232 240; --accent: 16 185 129; --accent-ink: 3 20 14; --brass: 110 231 183; --brass-ink: 167 243 208;
-  --sage: 96 165 250; --gold: 251 191 36; --gold-ink: 41 26 3; --flame: 251 146 60; --flame-ink: 43 16 2;
-  --violet: 167 139 250; --violet-ink: 26 16 51; --danger: 248 113 113;
+  --bg: 250 246 237; --surface: 255 255 255; --raised: 255 255 255; --ink: 37 39 34; --muted: 84 88 79;
+  --line: 37 39 34; --accent: 23 63 53; --accent-ink: 250 246 237; --brass: 138 102 39; --brass-ink: 16 45 39;
+  --sage: 23 63 53; --gold: 214 180 106; --gold-ink: 16 45 39; --flame: 217 119 69; --flame-ink: 16 45 39;
+  --violet: 217 119 69; --violet-ink: 16 45 39; --danger: 181 54 46;
   --ease: cubic-bezier(.22, 1, .36, 1);
-  color-scheme: dark;
+  color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: 8 13 24; --surface: 15 23 42; --raised: 24 35 54; --ink: 241 245 249; --muted: 148 163 184;
-  --line: 226 232 240; --accent: 16 185 129; --accent-ink: 3 20 14; --brass: 110 231 183; --brass-ink: 167 243 208;
-  --sage: 96 165 250; --gold: 251 191 36; --gold-ink: 41 26 3; --flame: 251 146 60; --flame-ink: 43 16 2;
-  --violet: 167 139 250; --violet-ink: 26 16 51; --danger: 248 113 113; color-scheme: dark;
+  --bg: 16 45 39; --surface: 23 63 53; --raised: 33 76 63; --ink: 250 246 237; --muted: 211 204 187;
+  --line: 250 246 237; --accent: 214 180 106; --accent-ink: 16 45 39; --brass: 214 180 106; --brass-ink: 250 246 237;
+  --sage: 214 180 106; --gold: 214 180 106; --gold-ink: 16 45 39; --flame: 217 119 69; --flame-ink: 16 45 39;
+  --violet: 217 119 69; --violet-ink: 16 45 39; --danger: 239 133 119; color-scheme: dark;
 }
 [data-theme='light'] {
-  --bg: 248 250 252; --surface: 255 255 255; --raised: 255 255 255; --ink: 15 23 42; --muted: 71 85 105;
-  --line: 15 23 42; --accent: 6 95 70; --accent-ink: 255 255 255; --brass: 15 118 110; --brass-ink: 6 95 70;
-  --sage: 37 99 235; --gold: 146 64 14; --gold-ink: 255 255 255; --flame: 154 52 18; --flame-ink: 255 255 255;
-  --violet: 109 40 217; --violet-ink: 255 255 255; --danger: 220 38 38; color-scheme: light;
+  --bg: 250 246 237; --surface: 255 255 255; --raised: 255 255 255; --ink: 37 39 34; --muted: 84 88 79;
+  --line: 37 39 34; --accent: 23 63 53; --accent-ink: 250 246 237; --brass: 138 102 39; --brass-ink: 16 45 39;
+  --sage: 23 63 53; --gold: 214 180 106; --gold-ink: 16 45 39; --flame: 217 119 69; --flame-ink: 16 45 39;
+  --violet: 217 119 69; --violet-ink: 16 45 39; --danger: 181 54 46; color-scheme: light;
 }
 
-html { background: rgb(var(--bg)); -webkit-text-size-adjust: 100%; }
-body { background: rgb(var(--bg)); color: rgb(var(--ink)); font-family: 'Inter Variable', system-ui, sans-serif; font-feature-settings: 'ss01', 'cv11'; -webkit-font-smoothing: antialiased; }
+html { background: rgb(var(--bg)); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { background: rgb(var(--bg)); color: rgb(var(--ink)); font-family: 'Inter Variable', Inter, system-ui, sans-serif; font-feature-settings: 'ss01', 'cv11'; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
 
-/* Customer site header is a light surface on the dark storefront. Re-map the
-   theme tokens locally so text, muted copy, borders and inset pills stay legible. */
-.site-header { --ink: 15 23 42; --muted: 71 85 105; --line: 15 23 42; --surface: 255 255 255; --bg: 248 250 252; }
-h1, h2, h3, .font-display { font-family: 'Inter Variable', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.035em; }
+/* Keep the public storefront warm and light, independent of the admin theme. */
+.site-header { --ink: 37 39 34; --muted: 84 88 79; --line: 37 39 34; --surface: 255 255 255; --bg: 250 246 237; --accent: 23 63 53; --accent-ink: 250 246 237; --brass-ink: 16 45 39; }
+.site-footer { --bg: 16 45 39; --surface: 23 63 53; --raised: 23 63 53; --ink: 250 246 237; --muted: 211 204 187; --line: 250 246 237; --accent: 214 180 106; --accent-ink: 16 45 39; --brass: 214 180 106; --brass-ink: 250 246 237; --sage: 214 180 106; --gold: 214 180 106; --gold-ink: 16 45 39; --flame: 217 119 69; --flame-ink: 16 45 39; }
+h1, h2, h3, .font-display { font-family: 'Playfair Display Variable', 'Playfair Display', Georgia, serif; font-weight: 700; letter-spacing: -0.025em; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.accent-serif { font-family: 'Fraunces Variable', 'Playfair Display Variable', Georgia, serif; font-style: italic; font-weight: 500; font-optical-sizing: auto; letter-spacing: -0.02em; }
+/* One fluid display scale shared by the storefront: compact on phones, calm on desktop. */
+.display-1 { font-family: 'Playfair Display Variable', 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(2rem, 6vw, 4.1rem); line-height: 0.97; letter-spacing: -0.042em; text-wrap: balance; }
+.display-2 { font-family: 'Playfair Display Variable', 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(1.7rem, 4.4vw, 3rem); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.display-3 { font-family: 'Playfair Display Variable', 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(1.4rem, 3.2vw, 2.15rem); line-height: 1.04; letter-spacing: -0.028em; text-wrap: balance; }
+.display-4 { font-family: 'Playfair Display Variable', 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.6rem); line-height: 1.1; letter-spacing: -0.02em; }
 .tnum { font-variant-numeric: tabular-nums lining-nums; }
 ::selection { background: rgb(var(--accent) / .35); }
 :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
 .no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* Emerald gradient text + glass surfaces (SRC-style dark glass) */
-.text-gradient { background-image: linear-gradient(100deg, rgb(var(--brass)) 0%, rgb(var(--accent)) 55%, rgb(var(--sage)) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.glass { background: rgb(var(--surface) / .55); border: 1px solid rgb(var(--line) / .1); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+/* Brand gradients use high-contrast ink colors in both storefront and admin themes. */
+.text-gradient { background-image: linear-gradient(100deg, rgb(var(--accent)) 0%, rgb(var(--brass-ink)) 52%, rgb(var(--accent)) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.glass { background: rgb(var(--surface) / .82); border: 1px solid rgb(var(--line) / .1); }
 .grid-glow { background-image: linear-gradient(rgb(var(--line) / .05) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--line) / .05) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 72%); -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 72%); }
 
 /* Lenis */
@@ -52,7 +60,7 @@ html.lenis, html.lenis body { height: auto; }
 .rule { height: 1px; background: linear-gradient(90deg, transparent, rgb(var(--line) / .28) 12%, rgb(var(--line) / .28) 88%, transparent); }
 .portico { background-image: repeating-linear-gradient(90deg, rgb(var(--line) / .06) 0 1px, transparent 1px 84px); }
 .grain::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .09; mix-blend-mode: multiply;
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .8 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 .outline-text { -webkit-text-stroke: 1.5px rgb(var(--ink) / .85); color: transparent; }
@@ -65,7 +73,7 @@ html.lenis, html.lenis body { height: auto; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; font-weight: 700; letter-spacing: .01em; border-radius: 12px; padding: .85rem 1.5rem; transition: transform .25s var(--ease), background .25s, color .25s, box-shadow .25s; cursor: pointer; white-space: nowrap; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .btn:active:not(:disabled) { transform: scale(.97); }
-.btn-primary { background-image: linear-gradient(100deg, rgb(var(--brass)), rgb(var(--accent))); color: rgb(var(--accent-ink)); box-shadow: 0 10px 30px -14px rgb(var(--accent) / .65); }
+.btn-primary { background: rgb(var(--accent)); color: rgb(var(--accent-ink)); box-shadow: 0 10px 30px -14px rgb(var(--accent) / .35); }
 .btn-primary:hover:not(:disabled) { box-shadow: 0 16px 40px -14px rgb(var(--accent) / .8); filter: brightness(1.04); }
 .btn-ink { background: rgb(var(--ink)); color: rgb(var(--bg)); }
 .btn-outline { border: 1px solid rgb(var(--line) / .22); color: rgb(var(--ink)); }
@@ -81,6 +89,14 @@ html.lenis, html.lenis body { height: auto; }
 .chip { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid rgb(var(--line) / .22); border-radius: 999px; padding: .4rem .9rem; font-size: .85rem; font-weight: 600; transition: all .2s; }
 .chip[aria-pressed='true'] { background: rgb(var(--ink)); color: rgb(var(--bg)); border-color: rgb(var(--ink)); }
 
+}
+
+/* Phones: stop iOS zooming on focus and keep buttons comfortable without oversized labels. */
+@media (max-width: 767px) {
+  .input, select, textarea { font-size: 16px; }
+  .btn { padding: .72rem 1.15rem; font-size: .9rem; }
+  .label { font-size: .7rem; }
+  .display-1 { letter-spacing: -.036em; }
 }
 
 /* Admin ambient background */

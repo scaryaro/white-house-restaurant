@@ -81,7 +81,7 @@ export function InstallPrompt() {
           initial={{ y: 80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 80, opacity: 0 }}
-          className="install-prompt fixed inset-x-3 bottom-3 z-[65] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-line/10 bg-surface/95 p-4 text-ink shadow-2xl backdrop-blur-xl"
+          className="install-prompt fixed inset-x-2 bottom-2 z-[65] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-line/15 bg-surface p-3.5 text-ink shadow-2xl sm:inset-x-3 sm:bottom-3 sm:p-4"
           role="region"
           aria-label="Install app"
         >

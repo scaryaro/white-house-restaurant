@@ -1,5 +1,6 @@
 'use client';
 import { useReducedMotion } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
@@ -7,11 +8,13 @@ export const useMotionPref = create<{ userReduce: boolean; set: (v: boolean) => 
   persist((set) => ({ userReduce: false, set: (userReduce) => set({ userReduce }) }), { name: 'wh-motion-v1' }),
 );
 
-/** True when the visitor's OS asks for less motion, or they flipped the in-app toggle. */
+/** Defer browser preferences until hydration so server and client markup stay in sync. */
 export function useReduced() {
   const os = useReducedMotion();
   const user = useMotionPref((s) => s.userReduce);
-  return !!os || user;
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => { setHydrated(true); }, []);
+  return hydrated && (!!os || user);
 }
 
 export const spring = { type: 'spring', stiffness: 260, damping: 26, mass: 0.8 } as const;

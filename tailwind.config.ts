@@ -13,7 +13,7 @@ const config: Config = {
         violet: v('violet'), 'violet-ink': v('violet-ink'), danger: v('danger'),
       },
       fontFamily: {
-        display: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+        display: ['"Playfair Display Variable"', '"Playfair Display"', 'Georgia', 'serif'],
         sans: ['"Inter Variable"', 'system-ui', 'sans-serif'],
       },
       letterSpacing: { tightest: '-0.045em' },

@@ -31,15 +31,15 @@ export default function AdminLogin() {
       <section className="relative z-10 hidden flex-col justify-between p-14 lg:flex">
         <Logo logoImage={settings?.brand.logoImage} />
         <div>
-          <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease }} className="font-display text-8xl leading-[0.9]">The <em className="text-brass">pass</em>,<br />in your hands.</motion.h1>
+          <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease }} className="font-display text-6xl leading-[0.9] xl:text-7xl">The <em className="text-brass">pass</em>,<br />in your hands.</motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="mt-6 max-w-md text-lg text-muted">Verify payments, move orders through the kitchen and watch the day unfold in real time.</motion.p>
         </div>
         <p className="text-sm text-muted">Staff area · authorised use only</p>
       </section>
       <section className="relative z-10 grid place-items-center p-6">
-        <motion.form onSubmit={submit} initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.8, ease }} className="w-full max-w-md space-y-6 rounded-[2rem] border border-line/15 bg-surface/80 p-8 shadow-2xl backdrop-blur-xl md:p-10" noValidate>
+        <motion.form onSubmit={submit} initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.8, ease }} className="w-full max-w-md space-y-5 rounded-3xl border border-line/15 bg-surface p-6 shadow-2xl md:space-y-6 md:p-10" noValidate>
           <div className="lg:hidden"><Logo logoImage={settings?.brand.logoImage} /></div>
-          <div><h2 className="font-display text-4xl">Sign in</h2><p className="mt-1 text-sm text-muted">Use the account your owner created for you.</p></div>
+          <div><h2 className="font-display text-3xl md:text-4xl">Sign in</h2><p className="mt-1 text-sm text-muted">Use the account your owner created for you.</p></div>
           <Field label="Email" htmlFor="email"><Input id="email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus /></Field>
           <Field label="Password" htmlFor="pw">
             <div className="relative"><Input id="pw" type={show ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required className="pr-12" />

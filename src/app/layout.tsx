@@ -1,29 +1,29 @@
 import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/inter';
+import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/fraunces/wght-italic.css';
 import './globals.css';
 import { Providers } from '@/components/Providers';
+import { BRAND_IMAGE, BRAND_IMAGE_SIZE } from '@/lib/brand';
 
-const site = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://white-house-restaurant-ptez.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: { default: 'White House: food, ordered by transfer', template: '%s · White House' },
-  description: 'Order from White House for delivery or pickup. Pay by bank transfer, upload your proof, and track your order live.',
+  title: { default: 'White House Restaurant | Nigerian Food Delivery & Pickup', template: '%s | White House Restaurant' },
+  description: 'Order freshly prepared Nigerian meals from White House Restaurant. Choose delivery or pickup, pay by bank transfer, and track your order.',
+  keywords: ['Nigerian restaurant', 'Nigerian food ordering', 'fresh Nigerian meals', 'restaurant food delivery'],
   applicationName: 'White House',
   manifest: '/manifest.webmanifest',
   appleWebApp: { capable: true, title: 'White House', statusBarStyle: 'default' },
   icons: {
-    icon: [
-      { url: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-    ],
-    apple: '/icons/apple-touch-icon.png',
+    icon: [{ url: BRAND_IMAGE, sizes: `${BRAND_IMAGE_SIZE}x${BRAND_IMAGE_SIZE}`, type: 'image/jpeg' }],
+    apple: BRAND_IMAGE,
   },
-  openGraph: { type: 'website', siteName: 'White House', title: 'White House', description: 'Dine at the House. Order for delivery or pickup, pay by transfer.', images: [{ url: '/icons/og.png', width: 1200, height: 630 }] },
-  twitter: { card: 'summary_large_image', title: 'White House', images: ['/icons/og.png'] },
+  openGraph: { type: 'website', siteName: 'White House Restaurant', title: 'White House Restaurant', description: 'Fresh Nigerian meals for delivery or pickup. Order online and track your meal from the kitchen.', images: [{ url: BRAND_IMAGE, width: BRAND_IMAGE_SIZE, height: BRAND_IMAGE_SIZE }] },
+  twitter: { card: 'summary_large_image', title: 'White House Restaurant', images: [BRAND_IMAGE] },
 };
-export const viewport: Viewport = { themeColor: '#080D18', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#173F35', width: 'device-width', initialScale: 1, viewportFit: 'cover', colorScheme: 'light' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -47,7 +47,7 @@ export function StickyOrderBar() {
           animate={{ y: 0 }}
           exit={{ y: 96 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-0 bottom-0 z-[55] border-t border-line/15 bg-bg/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_40px_-24px_rgb(var(--accent)/.5)] backdrop-blur-xl md:hidden"
+          className="fixed inset-x-0 bottom-0 z-[55] border-t border-line/15 bg-bg px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_40px_-24px_rgb(var(--accent)/.5)] md:hidden"
         >
           <div className="mx-auto flex max-w-lg items-center gap-3">
             {count > 0 ? (

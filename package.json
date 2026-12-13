@@ -10,12 +10,13 @@
     "build": "next build",
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.1.0",
     "@fontsource-variable/inter": "^5.3.1",
-    "@fontsource-variable/manrope": "^5.1.0",
+    "@fontsource-variable/playfair-display": "^5.3.1",
     "@hookform/resolvers": "^7.0.16",
     "@tanstack/react-query": "^5.108.7",
     "clsx": "^2.1.1",

@@ -53,23 +53,23 @@ function CopyButton({ value, label, dark }: { value: string; label: string; dark
 function Success({ code, phone, total }: { code: string; phone: string; total: string }) {
   const reduced = useReduced();
   return (
-    <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="relative mx-auto max-w-2xl overflow-hidden rounded-[2.2rem] border border-line/15 bg-surface px-6 py-14 text-center md:px-12">
+    <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="relative mx-auto max-w-2xl overflow-hidden rounded-3xl border border-line/15 bg-surface px-5 py-10 text-center md:rounded-[2.2rem] md:px-12 md:py-14">
       {!reduced && Array.from({ length: 26 }, (_, i) => (
-        <motion.span key={i} aria-hidden="true" className="absolute left-1/2 top-24 h-2.5 w-2.5 rounded-sm" style={{ background: ['#34D399', '#FBBF24', '#60A5FA', '#FB923C', '#A78BFA'][i % 5] }}
+        <motion.span key={i} aria-hidden="true" className="absolute left-1/2 top-24 h-2.5 w-2.5 rounded-sm" style={{ background: ['#173F35', '#D6B46A', '#D97745', '#102D27', '#252722'][i % 5] }}
           initial={{ x: 0, y: 0, opacity: 1, rotate: 0 }} animate={{ x: Math.cos(i * 0.9) * (120 + (i % 5) * 50), y: Math.sin(i * 0.9) * (90 + (i % 4) * 40) + 80, opacity: 0, rotate: 300 }} transition={{ duration: 1.6 + (i % 5) * 0.15, ease: 'easeOut' }} />
       ))}
-      <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...spring, delay: 0.2 }} className="mx-auto mb-6 grid h-20 w-20 place-items-center rounded-full bg-accent text-accent-ink"><Icon name="check" size={38} /></motion.span>
-      <h1 className="font-display text-5xl md:text-6xl">Order received.</h1>
-      <p className="mx-auto mt-3 max-w-md text-muted">We are verifying your transfer of <b className="text-ink">{total}</b>. You will see the status change on your tracking page as soon as it is confirmed.</p>
-      <div className="mx-auto mt-8 max-w-sm rounded-2xl border-2 border-dashed border-brass bg-bg p-5">
+      <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...spring, delay: 0.2 }} className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-full bg-accent text-accent-ink md:h-20 md:w-20"><Icon name="check" size={32} /></motion.span>
+      <h1 className="display-2">Order received.</h1>
+      <p className="mx-auto mt-3 max-w-md text-sm text-muted md:text-base">We are verifying your transfer of <b className="text-ink">{total}</b>. You will see the status change on your tracking page as soon as it is confirmed.</p>
+      <div className="mx-auto mt-6 max-w-sm rounded-2xl border-2 border-dashed border-brass bg-bg p-4 md:mt-8 md:p-5">
         <p className="label !mb-1 text-center">Your order code</p>
-        <p className="tnum font-display text-5xl tracking-wider">{code}</p>
+        <p className="tnum font-display text-3xl tracking-wider md:text-4xl">{code}</p>
         <div className="mt-3 flex justify-center"><CopyButton value={code} label="Copy order code" /></div>
       </div>
-      <p className="mt-5 text-sm text-muted">Save this code. You will need it and your phone number to track the order.</p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Magnetic><Link href={`/track?code=${code}&phone=${encodeURIComponent(phone)}`} className="btn btn-primary">Track my order <Icon name="arrow" size={18} /></Link></Magnetic>
-        <Link href="/menu" className="btn btn-outline">Back to the menu</Link>
+      <p className="mt-5 text-xs text-muted md:text-sm">Save this code. You will need it and your phone number to track the order.</p>
+      <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row md:mt-8">
+        <Magnetic><Link href={`/track?code=${code}&phone=${encodeURIComponent(phone)}`} className="btn btn-primary w-full sm:w-auto">Track my order <Icon name="arrow" size={17} /></Link></Magnetic>
+        <Link href="/menu" className="btn btn-outline w-full sm:w-auto">Back to the menu</Link>
       </div>
     </motion.div>
   );
@@ -179,14 +179,14 @@ export function CheckoutFlow({ initialMenu }: { initialMenu: Category[] | null }
     } finally { setSubmitting(false); }
   });
 
-  if (done) return <div className="mx-auto max-w-[1400px] px-5 pb-10 pt-32 md:px-10"><Success {...done} /></div>;
+  if (done) return <div className="mx-auto max-w-[1400px] px-5 pb-10 pt-36 md:px-10 md:pt-40 lg:pt-32"><Success {...done} /></div>;
   if (!hydrated) return <div className="min-h-[70vh]" />;
-  if (lines.length === 0) return <div className="mx-auto max-w-2xl px-5 pb-10 pt-40"><EmptyState title="Your order is empty." body="Add something from the menu to get started." action={<Link href="/menu" className="btn btn-primary">Browse the menu</Link>} /></div>;
+  if (lines.length === 0) return <div className="mx-auto max-w-2xl px-5 pb-10 pt-40 md:pt-44 lg:pt-36"><EmptyState title="Your order is empty." body="Add something from the menu to get started." action={<Link href="/menu" className="btn btn-primary">Browse the menu</Link>} /></div>;
 
   const steps = ['Details', 'Pay by transfer', 'Review'];
   return (
-    <div ref={topRef} className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pb-10 pt-28 md:px-10 md:pt-32">
-      <h1 className="font-display text-5xl md:text-7xl">Checkout</h1>
+    <div ref={topRef} className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pb-10 pt-36 md:px-10 md:pt-40 lg:pt-32">
+      <h1 className="display-1">Checkout</h1>
       <ol className="mt-8 grid grid-cols-3 gap-2" aria-label="Checkout progress">
         {steps.map((t, i) => (
           <li key={t} aria-current={i === step ? 'step' : undefined}>
@@ -243,16 +243,16 @@ export function CheckoutFlow({ initialMenu }: { initialMenu: Category[] | null }
 
             {step === 1 && (
               <motion.div key="s1" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.4, ease }} className="space-y-8">
-                <div className="portico relative overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,rgb(var(--brass)),rgb(var(--accent)))] p-7 text-accent-ink md:p-9">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-ink/70">Step 1 · Make the transfer</p>
-                  <p className="mt-3 text-accent-ink/80">Send exactly this amount from your banking app:</p>
-                  <div className="mt-2 flex flex-wrap items-center gap-4"><p className="tnum font-display text-6xl">{feeKnown ? fmt(total) : '…'}</p>{feeKnown && <CopyButton value={String(total / 100)} label="Copy amount" dark />}</div>
-                  <dl className="mt-8 grid gap-6 sm:grid-cols-2">
-                    <div><dt className="text-[11px] font-bold uppercase tracking-widest text-accent-ink/70">Bank</dt><dd className="mt-1 text-xl font-semibold">{settings.bank.bankName || 'Not set yet'}</dd></div>
-                    <div><dt className="text-[11px] font-bold uppercase tracking-widest text-accent-ink/70">Account name</dt><dd className="mt-1 flex items-center gap-3 text-xl font-semibold">{settings.bank.accountName}<CopyButton value={settings.bank.accountName} label="Copy account name" dark /></dd></div>
-                    <div className="sm:col-span-2"><dt className="text-[11px] font-bold uppercase tracking-widest text-accent-ink/70">Account number</dt><dd className="mt-1 flex flex-wrap items-center gap-4"><span className="tnum font-display text-5xl tracking-[0.08em]">{settings.bank.accountNumber}</span><CopyButton value={settings.bank.accountNumber} label="Copy account number" dark /></dd></div>
+                <div className="portico relative overflow-hidden rounded-3xl bg-[linear-gradient(135deg,rgb(var(--brass)),rgb(var(--accent)))] p-5 text-accent-ink md:rounded-[2rem] md:p-8">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent-ink/70">Step 1 · Make the transfer</p>
+                  <p className="mt-2 text-sm text-accent-ink/80 md:text-base">Send exactly this amount from your banking app:</p>
+                  <div className="mt-2 flex flex-wrap items-center gap-3 md:gap-4"><p className="tnum font-display text-4xl md:text-5xl">{feeKnown ? fmt(total) : '…'}</p>{feeKnown && <CopyButton value={String(total / 100)} label="Copy amount" dark />}</div>
+                  <dl className="mt-6 grid gap-5 sm:grid-cols-2 md:mt-8 md:gap-6">
+                    <div><dt className="text-[10px] font-bold uppercase tracking-widest text-accent-ink/70">Bank</dt><dd className="mt-1 text-lg font-semibold">{settings.bank.bankName || 'Not set yet'}</dd></div>
+                    <div><dt className="text-[10px] font-bold uppercase tracking-widest text-accent-ink/70">Account name</dt><dd className="mt-1 flex items-center gap-3 text-lg font-semibold">{settings.bank.accountName}<CopyButton value={settings.bank.accountName} label="Copy account name" dark /></dd></div>
+                    <div className="sm:col-span-2"><dt className="text-[10px] font-bold uppercase tracking-widest text-accent-ink/70">Account number</dt><dd className="mt-1 flex flex-wrap items-center gap-3"><span className="tnum break-all font-display text-2xl tracking-[0.1em] md:text-3xl">{settings.bank.accountNumber}</span><CopyButton value={settings.bank.accountNumber} label="Copy account number" dark /></dd></div>
                   </dl>
-                  {settings.bank.note && <p className="mt-6 border-t border-accent-ink/20 pt-4 text-sm text-accent-ink/80">{settings.bank.note}</p>}
+                  {settings.bank.note && <p className="mt-5 border-t border-accent-ink/20 pt-4 text-sm text-accent-ink/80">{settings.bank.note}</p>}
                 </div>
                 <div>
                   <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-brass-ink">Step 2 · Upload your proof</p>

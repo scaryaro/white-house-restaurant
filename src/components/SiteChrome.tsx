@@ -3,10 +3,11 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode, useState } from 'react';
 import { cartCount, useCart, useHydrated, useUI } from '@/lib/cart';
 import { useMoney, useSettings, todayHours } from '@/lib/hooks';
 import { to12h } from '@/lib/format';
+import { BRAND_IMAGE } from '@/lib/brand';
 import { Settings } from '@/lib/types';
 import { useMotionPref } from '@/lib/motion';
 import { CartDrawer } from './CartDrawer';
@@ -20,11 +21,11 @@ import { SupportLinks } from './SupportLinks';
 import { AssistantWidget } from './assistant/AssistantWidget';
 
 export function Logo({ className = '', logoImage }: { className?: string; logoImage?: string | null }) {
+  const image = logoImage || BRAND_IMAGE;
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
-      {logoImage ? <Image src={logoImage} alt="" width={44} height={44} unoptimized className="h-10 w-10 shrink-0 object-contain" />
-        : <svg width="34" height="40" viewBox="0 0 26 30" fill="none" aria-hidden="true"><path d="M2 29V13C2 6.4 7 1.5 13 1.5S24 6.4 24 13v16" stroke="currentColor" strokeWidth="1.8" /><path d="M8 29V14c0-3.3 2.3-5.5 5-5.5s5 2.2 5 5.5v15" stroke="rgb(var(--accent))" strokeWidth="1.8" /><path d="M0 29h26" stroke="currentColor" strokeWidth="1.8" /></svg>}
-      <span className="font-display text-[1.55rem] font-semibold leading-none tracking-tight">White House</span>
+      <Image src={image} alt="" width={44} height={44} unoptimized className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10" />
+      <span className="font-display text-[1.28rem] font-semibold leading-none tracking-tight sm:text-[1.45rem]">White House</span>
     </span>
   );
 }
@@ -46,45 +47,42 @@ export function Header({ settings }: { settings: Settings }) {
   const count = useCart((s) => cartCount(s.lines));
   const setOpen = useUI((s) => s.setCartOpen);
   const [scrolled, setScrolled] = useState(false);
-  const [menu, setMenu] = useState(false);
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, 'change', (v) => setScrolled(v > 24));
-  useEffect(() => setMenu(false), [path]);
-  const links = [['/menu', 'Menu'], ['/#how', 'How it works'], ['/#visit', 'Visit'], ['/track', 'Track order']];
+  const links = [['/', 'Home'], ['/menu', 'Menu'], ['/#about', 'About us'], ['/#visit', 'Contact']];
+  const mobileLinks = [...links, ['/track', 'Track order']];
   return (
-    <>
-      <header className={`site-header fixed inset-x-0 top-0 z-50 border-b text-ink backdrop-blur-xl transition-[background-color,box-shadow,border-color] duration-500 ${scrolled ? 'border-line/15 bg-white shadow-[0_18px_50px_-30px_rgba(2,6,23,0.55)]' : 'border-line/10 bg-white/90'}`}>
-        <AnnouncementBar s={settings} hidden={scrolled} />
-        <div className={`mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 transition-all duration-500 md:gap-8 md:px-10 ${scrolled ? 'py-2.5' : 'py-3.5 md:py-4'}`}>
-          <Link href="/" aria-label="White House home" className="text-ink"><Logo logoImage={settings.brand.logoImage} /></Link>
-          <nav aria-label="Main" className="hidden items-center gap-1 rounded-full border border-line/10 bg-bg/50 p-1.5 text-[13px] font-semibold backdrop-blur-xl md:flex">
-            {links.map(([h, l]) => <Link key={h} href={h} aria-current={path === h ? 'page' : undefined}
-              className={`rounded-full px-4 py-2.5 transition-colors ${path === h ? 'bg-accent text-accent-ink' : 'text-muted hover:bg-line/10 hover:text-ink'}`}>{l}</Link>)}
-          </nav>
-          <div className="flex shrink-0 items-center gap-2.5 md:gap-3">
-            <OpenPill s={settings} />
-            <button onClick={() => setOpen(true)} aria-label={`Open cart, ${hydrated ? count : 0} items`} className="btn btn-primary relative !px-4 !py-2.5">
-              <Icon name="bag" size={18} /><span className="hidden sm:inline">Cart</span>
-              <AnimatePresence mode="popLayout">
-                {hydrated && count > 0 && <motion.span key={count} initial={{ scale: 0.4, y: -6 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.4 }} className="tnum grid h-5 min-w-5 place-items-center rounded-full bg-bg px-1 text-[11px] font-extrabold text-ink">{count}</motion.span>}
-              </AnimatePresence>
-            </button>
-            <button className="grid h-10 w-10 place-items-center rounded-full border border-line/20 md:hidden" onClick={() => setMenu(true)} aria-label="Open navigation"><Icon name="menu" /></button>
-          </div>
+    <header className={`site-header fixed inset-x-0 top-0 z-50 border-b bg-white text-ink transition-[background-color,box-shadow,border-color] duration-500 ${scrolled ? 'border-line/20 shadow-[0_10px_30px_-22px_rgba(16,45,39,0.35)]' : 'border-line/10'}`}>
+      <AnnouncementBar s={settings} hidden={scrolled} />
+      <div className={`mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-4 transition-all duration-500 sm:gap-4 sm:px-5 md:gap-8 md:px-10 ${scrolled ? 'py-2' : 'py-2.5 md:py-3.5'}`}>
+        <Link href="/" aria-label="White House home" className="text-ink"><Logo logoImage={BRAND_IMAGE} /></Link>
+        <nav aria-label="Main" className="hidden items-center gap-1 rounded-full border border-line/10 bg-bg p-1 text-[13px] font-semibold lg:flex">
+          {links.map(([h, l]) => <Link key={h} href={h} aria-current={path === h ? 'page' : undefined}
+            className={`rounded-full px-3 py-2.5 transition-colors xl:px-4 ${path === h ? 'bg-accent text-accent-ink' : 'text-muted hover:bg-line/10 hover:text-ink'}`}>{l}</Link>)}
+        </nav>
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5 md:gap-3">
+          <OpenPill s={settings} />
+          <button onClick={() => setOpen(true)} aria-label={`Open cart, ${hydrated ? count : 0} items`} className="btn btn-outline relative !px-3 !py-2 sm:!px-4 sm:!py-2.5">
+            <Icon name="bag" size={18} /><span className="hidden sm:inline">Cart</span>
+            <AnimatePresence mode="popLayout">
+              {hydrated && count > 0 && <motion.span key={count} initial={{ scale: 0.4, y: -6 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.4 }} className="tnum grid h-5 min-w-5 place-items-center rounded-full bg-bg px-1 text-[11px] font-extrabold text-ink">{count}</motion.span>}
+            </AnimatePresence>
+          </button>
+          <Link href="/menu" className="btn btn-primary !px-3 !py-2 text-[13px] sm:!px-4 sm:!py-2.5 sm:text-sm">Order now</Link>
         </div>
-      </header>
-      <AnimatePresence>
-        {menu && (
-          <motion.div initial={{ clipPath: 'circle(0% at 90% 4%)' }} animate={{ clipPath: 'circle(150% at 90% 4%)' }} exit={{ clipPath: 'circle(0% at 90% 4%)' }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[60] bg-[linear-gradient(160deg,rgb(var(--surface)),rgb(var(--bg)))] text-ink md:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
-            <button onClick={() => setMenu(false)} aria-label="Close navigation" className="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full border border-line/20"><Icon name="close" /></button>
-            <nav className="flex h-full flex-col justify-center gap-5 px-8">
-              {links.map(([h, l], i) => <motion.div key={h} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.15 + i * 0.07 }}><Link href={h} className="font-display text-6xl font-bold">{l}</Link></motion.div>)}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+      </div>
+      {/* Phones and tablets get the same links as a visible strip, so no page hides navigation behind a button. */}
+      <nav aria-label="Sections" className="border-t border-line/10 lg:hidden">
+        <ul className="no-scrollbar mx-auto flex max-w-[1400px] items-center justify-start gap-0.5 overflow-x-auto px-2 py-2 sm:justify-center sm:gap-1 sm:px-4 md:px-8">
+          {mobileLinks.map(([h, l]) => (
+            <li key={h} className="shrink-0">
+              <Link href={h} aria-current={path === h ? 'page' : undefined}
+                className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3.5 sm:text-[13px] ${path === h ? 'bg-accent text-accent-ink' : 'text-muted hover:bg-line/10 hover:text-ink'}`}>{l}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
   );
 }
 
@@ -94,7 +92,7 @@ export function AnnouncementBar({ s, hidden }: { s: Settings; hidden?: boolean }
   if (!(a.enabled && a.text) && !closed) return null;
   return (
     <div className={`grid overflow-hidden bg-[linear-gradient(100deg,rgb(var(--brass)),rgb(var(--accent)))] text-accent-ink transition-[grid-template-rows] duration-500 ${hidden ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'}`} role="status">
-      <p className="min-h-0 overflow-hidden px-4 py-2 text-center text-[13px] font-semibold">{a.enabled && a.text ? a.text : 'We are currently marked closed, but online orders are still available.'}</p>
+      <p className="min-h-0 overflow-hidden px-4 py-1.5 text-center text-[12px] font-semibold">{a.enabled && a.text ? a.text : 'Marked closed, but online orders are still open.'}</p>
     </div>
   );
 }
@@ -104,11 +102,11 @@ export function Footer({ settings }: { settings: Settings }) {
   const setReduce = useMotionPref((s) => s.set);
   const hydrated = useHydrated();
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-line/10 bg-surface/40 text-ink backdrop-blur-xl">
+    <footer className="site-footer relative mt-16 overflow-hidden border-t border-line/10 bg-bg text-ink md:mt-20">
       <div className="mx-auto max-w-[1400px] px-5 pt-14 md:px-10 md:pt-20">
         <div className="grid gap-12 border-b border-line/10 pb-12 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-5">
-            <Logo logoImage={settings.brand.logoImage} className="text-ink" />
+            <Logo logoImage={BRAND_IMAGE} className="text-ink" />
             <p className="mt-8 max-w-lg font-display text-3xl font-bold leading-tight md:text-4xl">{settings.brand.tagline || 'A table, a house, a welcome.'}</p>
             <p className="mt-4 max-w-md text-sm leading-6 text-muted">Pay by bank transfer at checkout, upload your proof, and we start cooking once it is verified.</p>
           </div>
@@ -139,7 +137,7 @@ export function Footer({ settings }: { settings: Settings }) {
           </nav>
         </div>
       </div>
-      <div aria-hidden="true" className="select-none whitespace-nowrap text-center font-display font-extrabold leading-[0.8] tracking-tightest text-transparent" style={{ fontSize: 'clamp(4rem, 17.4vw, 15rem)', WebkitTextStroke: '1px rgb(var(--brass) / .22)' }}>WHITE HOUSE</div>
+      <div aria-hidden="true" className="select-none whitespace-nowrap text-center font-display font-extrabold leading-[0.8] tracking-tightest text-transparent" style={{ fontSize: 'clamp(2.4rem, 11vw, 7rem)', WebkitTextStroke: '1px rgb(var(--brass) / .22)' }}>WHITE HOUSE</div>
       <div className="mx-auto flex max-w-[1400px] flex-col gap-2 border-t border-line/10 px-5 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between md:px-10">
         <p>© {new Date().getFullYear()} White House. All rights reserved.</p>
         <p>Delivery · Pickup · Bank transfer</p>
@@ -155,11 +153,6 @@ export function SiteChrome({ settings: initial, children }: { settings: Settings
   return (
     <>
       <SmoothScroll /><Cursor />
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-accent/10 blur-[130px]" />
-        <div className="absolute -left-40 top-1/2 h-[28rem] w-[28rem] rounded-full bg-sage/10 blur-[130px]" />
-        <div className="absolute bottom-0 right-1/3 h-[24rem] w-[24rem] rounded-full bg-violet/10 blur-[130px]" />
-      </div>
       <a href="#main" className="sr-only z-[100] rounded bg-ink px-4 py-2 text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
       <Header settings={s} />
       <main id="main">{children}</main>

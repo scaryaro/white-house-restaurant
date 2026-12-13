@@ -127,9 +127,9 @@ export function TrackView() {
   const o = q.data;
   const err = q.error as ApiError | null;
   return (
-    <div className="mx-auto max-w-5xl px-5 pb-10 pt-32 md:px-10">
-      <h1 className="font-display text-6xl leading-[0.9] md:text-8xl">Where’s my <em className="text-accent">order?</em></h1>
-      <form onSubmit={submit} className="mt-10 grid gap-4 rounded-[2rem] border border-line/15 bg-surface p-6 sm:grid-cols-[1fr_1fr_auto] sm:items-end md:p-8" noValidate>
+    <div className="mx-auto max-w-5xl px-5 pb-10 pt-36 md:px-10 md:pt-40 lg:pt-32">
+      <h1 className="display-1">Where’s my <em className="accent-serif text-accent">order?</em></h1>
+      <form onSubmit={submit} className="mt-8 grid gap-4 rounded-3xl border border-line/15 bg-surface p-5 sm:grid-cols-[1fr_1fr_auto] sm:items-end md:mt-10 md:p-8" noValidate>
         <Field label="Order code" htmlFor="code"><Input id="code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="WH-4F7K2" autoCapitalize="characters" /></Field>
         <Field label="Phone number" htmlFor="tphone"><Input id="tphone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="0801 234 5678" /></Field>
         <Button type="submit" loading={q.isFetching && !o} className="!py-3.5">Track</Button>
@@ -142,7 +142,7 @@ export function TrackView() {
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }} className="mt-10 grid gap-8 lg:grid-cols-5">
           <section className="rounded-[2rem] border border-line/15 p-7 lg:col-span-3 md:p-9" aria-live="polite">
             <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-              <div><p className="label !mb-0">Order</p><p className="tnum font-display text-4xl">{o.code}</p></div>
+              <div><p className="label !mb-0">Order</p><p className="tnum font-display text-2xl md:text-3xl">{o.code}</p></div>
               <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold ${live ? 'bg-accent/15 text-accent' : 'bg-line/10'}`}><span className={`h-2 w-2 rounded-full ${live ? 'bg-accent animate-pulseRing' : 'bg-muted'}`} />{live ? 'Live' : 'Updating every 15s'}</span>
             </div>
             {o.status === 'PAYMENT_REJECTED' ? (

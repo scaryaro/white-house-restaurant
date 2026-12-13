@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { api } from '@/lib/api';
-import { STATUS_TONE, useLive, useMe, useTheme } from '@/lib/admin';
+import { STATUS_TONE, useLive, useMe } from '@/lib/admin';
 import { money, STATUS_LABEL, timeAgo } from '@/lib/format';
 import { spring } from '@/lib/motion';
 import { OrderSummary } from '@/lib/types';
@@ -61,7 +61,6 @@ function Heatmap({ grid, days }: { grid: number[][]; days: string[] }) {
 
 export function OverviewPage() {
   const me = useMe();
-  const theme = useTheme((s) => s.theme);
   const newIds = useLive((s) => s.newIds);
   const [days, setDays] = useState(7);
   const [metric, setMetric] = useState<'revenue' | 'orders'>('revenue');
@@ -70,7 +69,7 @@ export function OverviewPage() {
   const fmt = (m: number) => money(m, data?.currency, data?.locale);
   const hour = new Date().getHours();
   const hello = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  const stroke = metric === 'revenue' ? (theme === 'dark' ? '#34D399' : '#047857') : (theme === 'dark' ? '#FBBF24' : '#B45309');
+  const stroke = metric === 'revenue' ? 'rgb(var(--accent))' : 'rgb(var(--brass))';
   const chart = (data?.series ?? []).map((s) => ({ d: new Date(s.date + 'T12:00:00').toLocaleDateString(data?.locale, { month: 'short', day: 'numeric' }), value: metric === 'revenue' ? s.revenueMinor / 100 : s.orders }));
   const topMax = Math.max(1, ...(data?.topItems ?? []).map((t) => t.quantity));
   const k = data?.kpis;

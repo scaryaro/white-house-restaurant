@@ -1,4 +1,4 @@
-const API = process.env.INTERNAL_API_URL || 'http://localhost:4000';
+const API = process.env.INTERNAL_API_URL || 'http://127.0.0.1:4000';
 const DEV = process.env.NODE_ENV !== 'production';
 
 function socketOrigins() {
@@ -11,7 +11,7 @@ function socketOrigins() {
     } catch {}
   }
   // `next dev` talks to the API on :4000 directly (see lib/socket.ts).
-  if (DEV) origins.push('http://localhost:4000', 'ws://localhost:4000');
+  if (DEV) origins.push('http://127.0.0.1:4000', 'ws://127.0.0.1:4000');
   return origins;
 }
 

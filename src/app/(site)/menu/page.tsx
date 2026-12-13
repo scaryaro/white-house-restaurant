@@ -3,7 +3,11 @@ import { MenuView } from '@/components/MenuView';
 import { serverGet } from '@/lib/api';
 import { Category } from '@/lib/types';
 
-export const metadata = { title: 'Menu', description: 'Browse the White House menu and order for delivery or pickup.' };
+export const metadata = {
+  title: 'Nigerian Food Menu',
+  description: 'Browse Nigerian meals from White House Restaurant. Choose delivery or pickup and order online.',
+  alternates: { canonical: '/menu' },
+};
 export const revalidate = 20;
 
 export default async function MenuPage() {
