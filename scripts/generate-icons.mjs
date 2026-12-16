@@ -8,15 +8,15 @@ import sharp from 'sharp';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const icons = join(root, 'public', 'icons');
 const appDir = join(root, 'src', 'app');
-const GREEN = '#173F35';
-const CREAM = '#FAF6ED';
-const GOLD = '#D6B46A';
+const CHOCOLATE = '#32150F';
+const COFFEE = '#4B2115';
+const CREAM = '#FFF5E9';
+const GOLD = '#FFC229';
 
-const mark = (stroke = 30, inner = 16, base = 28) => `
-  <path d="M116 430V262c0-77 63-140 140-140s140 63 140 140v168" fill="none" stroke="url(#gold)" stroke-width="${stroke}" stroke-linecap="round"/>
-  <path d="M190 430V270c0-46 29-75 66-75s66 29 66 75v160" fill="none" stroke="${CREAM}" stroke-width="${inner}" stroke-linecap="round" opacity=".92"/>
-  <path d="M84 430h344" fill="none" stroke="url(#gold)" stroke-width="${base}" stroke-linecap="round"/>
-  <path d="M256 58l8 19 19 8-19 8-8 19-8-19-19-8 19-8z" fill="${GOLD}"/>
+const mark = (stroke = 24, inner = 18, base = 24) => `
+  <path d="M90 218 256 84l166 134v208H90z" fill="none" stroke="${GOLD}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M218 224v62m38-62v62m38-62v62m-38 0v130" fill="none" stroke="${CREAM}" stroke-width="${inner}" stroke-linecap="round"/>
+  <path d="M148 426h216" fill="none" stroke="${GOLD}" stroke-width="${base}" stroke-linecap="round"/>
 `;
 
 function iconSvg({ source = 512, rounded = false, maskable = false, simplified = false } = {}) {
@@ -25,10 +25,7 @@ function iconSvg({ source = 512, rounded = false, maskable = false, simplified =
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${source}" height="${source}" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0F2E26"/><stop offset=".55" stop-color="${GREEN}"/><stop offset="1" stop-color="#1E5344"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#EDD79E"/><stop offset="1" stop-color="#BE9240"/>
+      <stop offset="0" stop-color="${CHOCOLATE}"/><stop offset="1" stop-color="${COFFEE}"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="${radius}" fill="url(#bg)"/>
@@ -62,13 +59,10 @@ function ogSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0D2A23"/><stop offset=".55" stop-color="${GREEN}"/><stop offset="1" stop-color="#1F5647"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#EDD79E"/><stop offset="1" stop-color="#BE9240"/>
+      <stop offset="0" stop-color="${CHOCOLATE}"/><stop offset="1" stop-color="${COFFEE}"/>
     </linearGradient>
     <pattern id="lines" width="52" height="52" patternUnits="userSpaceOnUse">
-      <path d="M52 0H0V52" fill="none" stroke="${CREAM}" stroke-opacity=".045" stroke-width="1"/>
+    <path d="M52 0H0V52" fill="none" stroke="${CREAM}" stroke-opacity=".045" stroke-width="1"/>
     </pattern>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
@@ -77,13 +71,13 @@ function ogSvg() {
   <g transform="translate(900 315) scale(1.16) translate(-256 -256)" opacity=".97">
     ${mark(26, 14, 24)}
   </g>
-  <text x="80" y="142" fill="${GOLD}" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" letter-spacing="6.5">WHITE HOUSE RESTAURANT</text>
-  <text x="80" y="262" fill="${CREAM}" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="700">Good Food.</text>
-  <text x="80" y="348" fill="${CREAM}" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="700">Great Moments.</text>
-  <text x="80" y="430" fill="${GOLD}" font-family="Georgia, 'Times New Roman', serif" font-size="50" font-style="italic">Unforgettable Taste.</text>
+  <text x="80" y="142" fill="${GOLD}" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" letter-spacing="6.5">WHITE HOUSE EATERY</text>
+  <text x="80" y="262" fill="${CREAM}" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="700">Great food.</text>
+  <text x="80" y="348" fill="${CREAM}" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="700">Sweet moments.</text>
+  <text x="80" y="430" fill="${GOLD}" font-family="Georgia, 'Times New Roman', serif" font-size="50" font-style="italic">Fresh from our kitchen.</text>
   <path d="M80 474h560" stroke="${CREAM}" stroke-opacity=".18" stroke-width="1"/>
   <text x="80" y="522" fill="${CREAM}" fill-opacity=".78" font-family="Arial, Helvetica, sans-serif" font-size="23" letter-spacing=".6">Nigerian kitchen · Delivery or pickup · Pay by transfer</text>
-  <text x="80" y="568" fill="${GOLD}" fill-opacity=".9" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="4">WHITE-HOUSE-RESTAURANT-PTEZ.VERCEL.APP</text>
+  <text x="80" y="568" fill="${GOLD}" fill-opacity=".9" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="4">WHITE HOUSE EATERY</text>
 </svg>`;
 }
 

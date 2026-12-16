@@ -3,32 +3,40 @@
 @tailwind utilities;
 
 :root {
-  --bg: 250 246 237; --surface: 255 255 255; --raised: 255 255 255; --ink: 37 39 34; --muted: 84 88 79;
-  --line: 37 39 34; --accent: 23 63 53; --accent-ink: 250 246 237; --brass: 138 102 39; --brass-ink: 16 45 39;
-  --sage: 23 63 53; --gold: 214 180 106; --gold-ink: 16 45 39; --flame: 217 119 69; --flame-ink: 16 45 39;
-  --violet: 217 119 69; --violet-ink: 16 45 39; --danger: 181 54 46;
+  --bg: 255 245 233; --surface: 255 255 255; --raised: 255 255 255; --ink: 33 17 13; --muted: 93 72 62;
+  --line: 75 33 21; --accent: 255 194 41; --accent-ink: 33 17 13; --brass: 255 194 41; --brass-ink: 50 21 15;
+  --sage: 75 33 21; --gold: 255 194 41; --gold-ink: 33 17 13; --flame: 180 76 35; --flame-ink: 255 245 233;
+  --violet: 180 76 35; --violet-ink: 255 245 233; --danger: 181 54 46;
   --ease: cubic-bezier(.22, 1, .36, 1);
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: 16 45 39; --surface: 23 63 53; --raised: 33 76 63; --ink: 250 246 237; --muted: 211 204 187;
-  --line: 250 246 237; --accent: 214 180 106; --accent-ink: 16 45 39; --brass: 214 180 106; --brass-ink: 250 246 237;
-  --sage: 214 180 106; --gold: 214 180 106; --gold-ink: 16 45 39; --flame: 217 119 69; --flame-ink: 16 45 39;
-  --violet: 217 119 69; --violet-ink: 16 45 39; --danger: 239 133 119; color-scheme: dark;
+  --bg: 33 17 13; --surface: 50 21 15; --raised: 75 33 21; --ink: 255 245 233; --muted: 226 211 196;
+  --line: 255 245 233; --accent: 255 194 41; --accent-ink: 33 17 13; --brass: 255 194 41; --brass-ink: 255 245 233;
+  --sage: 255 194 41; --gold: 255 194 41; --gold-ink: 33 17 13; --flame: 180 76 35; --flame-ink: 255 245 233;
+  --violet: 180 76 35; --violet-ink: 255 245 233; --danger: 239 133 119; color-scheme: dark;
 }
 [data-theme='light'] {
-  --bg: 250 246 237; --surface: 255 255 255; --raised: 255 255 255; --ink: 37 39 34; --muted: 84 88 79;
-  --line: 37 39 34; --accent: 23 63 53; --accent-ink: 250 246 237; --brass: 138 102 39; --brass-ink: 16 45 39;
-  --sage: 23 63 53; --gold: 214 180 106; --gold-ink: 16 45 39; --flame: 217 119 69; --flame-ink: 16 45 39;
-  --violet: 217 119 69; --violet-ink: 16 45 39; --danger: 181 54 46; color-scheme: light;
+  --bg: 255 245 233; --surface: 255 255 255; --raised: 255 255 255; --ink: 33 17 13; --muted: 93 72 62;
+  --line: 75 33 21; --accent: 255 194 41; --accent-ink: 33 17 13; --brass: 255 194 41; --brass-ink: 50 21 15;
+  --sage: 75 33 21; --gold: 255 194 41; --gold-ink: 33 17 13; --flame: 180 76 35; --flame-ink: 255 245 233;
+  --violet: 180 76 35; --violet-ink: 255 245 233; --danger: 181 54 46; color-scheme: light;
 }
 
 html { background: rgb(var(--bg)); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { background: rgb(var(--bg)); color: rgb(var(--ink)); font-family: 'Inter Variable', Inter, system-ui, sans-serif; font-feature-settings: 'ss01', 'cv11'; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
 
-/* Keep the public storefront warm and light, independent of the admin theme. */
-.site-header { --ink: 37 39 34; --muted: 84 88 79; --line: 37 39 34; --surface: 255 255 255; --bg: 250 246 237; --accent: 23 63 53; --accent-ink: 250 246 237; --brass-ink: 16 45 39; }
-.site-footer { --bg: 16 45 39; --surface: 23 63 53; --raised: 23 63 53; --ink: 250 246 237; --muted: 211 204 187; --line: 250 246 237; --accent: 214 180 106; --accent-ink: 16 45 39; --brass: 214 180 106; --brass-ink: 250 246 237; --sage: 214 180 106; --gold: 214 180 106; --gold-ink: 16 45 39; --flame: 217 119 69; --flame-ink: 16 45 39; }
+/* The public brand palette stays independent from the admin theme. */
+.site-header { --bg: 50 21 15; --surface: 75 33 21; --raised: 75 33 21; --ink: 255 245 233; --muted: 226 211 196; --line: 255 245 233; --accent: 255 194 41; --accent-ink: 33 17 13; --brass: 255 194 41; --brass-ink: 255 194 41; --sage: 255 194 41; --gold: 255 194 41; --gold-ink: 33 17 13; background-color: rgb(var(--bg) / .96); backdrop-filter: blur(14px); }
+.site-footer { --bg: 50 21 15; --surface: 75 33 21; --raised: 75 33 21; --ink: 255 245 233; --muted: 226 211 196; --line: 255 245 233; --accent: 255 194 41; --accent-ink: 33 17 13; --brass: 255 194 41; --brass-ink: 255 245 233; --sage: 255 194 41; --gold: 255 194 41; --gold-ink: 33 17 13; --flame: 180 76 35; --flame-ink: 255 245 233; }
+.home-hero { --bg: 50 21 15; --surface: 75 33 21; --raised: 75 33 21; --ink: 255 245 233; --muted: 226 211 196; --line: 255 245 233; --accent: 255 194 41; --accent-ink: 33 17 13; --brass: 255 194 41; --brass-ink: 255 194 41; --sage: 255 194 41; --gold: 255 194 41; --gold-ink: 33 17 13; --danger: 239 133 119; }
+.home-hero::after { content: ''; position: absolute; inset: auto 0 0; z-index: 0; height: 3rem; background: linear-gradient(0deg, rgb(50 21 15 / .7), transparent); pointer-events: none; }
+.hero-photo-veil { background: linear-gradient(90deg, #32150F 0%, rgb(50 21 15 / .97) 24%, rgb(50 21 15 / .68) 47%, rgb(50 21 15 / .12) 76%, rgb(50 21 15 / .08) 100%), linear-gradient(0deg, rgb(33 17 13 / .2), transparent 44%); }
+.home-benefits { --bg: 50 21 15; --surface: 75 33 21; --ink: 255 245 233; --muted: 226 211 196; --line: 255 245 233; --accent: 255 194 41; --accent-ink: 33 17 13; --brass: 255 194 41; --brass-ink: 255 194 41; }
+.home-about { background-color: rgb(var(--bg)); }
+.about-photo-frame::before, .about-photo-frame::after { content: ''; position: absolute; z-index: 0; width: 22%; height: 22%; border-color: rgb(var(--accent)); border-style: solid; pointer-events: none; }
+.about-photo-frame::before { left: -1px; top: -1px; border-width: 5px 0 0 5px; border-top-left-radius: 2rem; }
+.about-photo-frame::after { right: -1px; bottom: -1px; border-width: 0 5px 5px 0; border-bottom-right-radius: 2rem; }
 h1, h2, h3, .font-display { font-family: 'Playfair Display Variable', 'Playfair Display', Georgia, serif; font-weight: 700; letter-spacing: -0.025em; }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }

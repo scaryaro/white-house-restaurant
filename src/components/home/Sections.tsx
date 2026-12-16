@@ -8,31 +8,29 @@ import { useReduced } from '@/lib/motion';
 import { Category } from '@/lib/types';
 import { FoodImage } from '../FoodImage';
 import { Icon } from '../Icon';
-import { CountUp, Magnetic, Marquee, Reveal } from '../motion-kit';
+import { Magnetic, Marquee, Reveal } from '../motion-kit';
 
 export function WhyChoose() {
   const reasons = [
-    { icon: 'flame', title: 'Prepared to order', body: 'Your order is sent to the kitchen after payment is verified.' },
-    { icon: 'receipt', title: 'Clear payment steps', body: 'See the exact total and transfer details before submitting your order.' },
-    { icon: 'bike', title: 'Delivery or pickup', body: 'Choose the fulfilment option that works for you at checkout.' },
-    { icon: 'clock', title: 'Follow your order', body: 'Use your order code and phone number to check its current status.' },
+    { icon: 'flame', title: 'Delicious food', body: 'Freshly prepared, full of flavour.' },
+    { icon: 'clock', title: 'Fast service', body: 'Quick, reliable ordering from our kitchen.' },
+    { icon: 'bike', title: 'Delivery & pickup', body: 'Choose what is most convenient for you.' },
+    { icon: 'shield', title: 'Safe & hygienic', body: 'A clean, welcoming experience from order to table.' },
   ];
   return (
-    <section id="why-us" className="bg-white py-16 md:py-24">
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <Reveal><p className="label !text-brass-ink">A better way to order</p></Reveal>
-        <Reveal delay={0.05}><h2 className="display-2 max-w-3xl">Good food, with <em className="text-gradient accent-serif">care at every step.</em></h2></Reveal>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+    <section id="why-us" className="home-benefits scroll-mt-24 border-b border-white/10 bg-bg py-5 text-ink md:py-6">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-2 gap-y-4 px-5 sm:gap-5 md:px-10 lg:grid-cols-4">
           {reasons.map((reason, i) => (
-            <Reveal key={reason.title} delay={i * 0.04}>
-              <article className="h-full rounded-2xl border border-line/10 bg-surface p-5 shadow-soft sm:p-6">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent/10 text-accent"><Icon name={reason.icon} size={19} /></span>
-                <h3 className="display-4 mt-4">{reason.title}</h3>
-                <p className="mt-1.5 text-[13px] leading-6 text-muted">{reason.body}</p>
+            <Reveal key={reason.title} delay={i * 0.04} className={i % 2 === 1 ? 'border-l border-white/20 pl-4 sm:pl-6 lg:pl-8' : i === 2 ? 'pr-3 lg:border-l lg:border-white/20 lg:pl-8' : 'pr-3'}>
+              <article className="flex h-full items-center gap-3 sm:gap-4">
+                <span className="grid h-10 w-10 shrink-0 place-items-center text-accent sm:h-12 sm:w-12"><Icon name={reason.icon} size={25} /></span>
+                <div>
+                  <h3 className="font-display text-sm font-bold leading-tight text-white sm:text-base">{reason.title}</h3>
+                  <p className="mt-1 text-[11px] leading-snug text-white/65 sm:text-xs">{reason.body}</p>
+                </div>
               </article>
             </Reveal>
           ))}
-        </div>
       </div>
     </section>
   );
@@ -111,31 +109,37 @@ export function MenuTeaser({ menu }: { menu: Category[] | null }) {
   );
 }
 
-export function About({ menu }: { menu: Category[] | null }) {
+export function About() {
   const { data: s } = useSettings();
-  const { data } = useMenu(menu);
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReduced();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], reduced ? ['0%', '0%'] : ['8%', '-8%']);
-  const dishes = (data ?? []).reduce((n, c) => n + c.items.length, 0);
   return (
-    <section id="about" ref={ref} className="mx-auto grid max-w-[1400px] scroll-mt-24 items-center gap-10 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-12 lg:gap-14">
+    <section id="about" ref={ref} className="home-about mx-auto grid max-w-[1400px] scroll-mt-24 items-center gap-10 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-12 lg:gap-14">
       <div className="lg:col-span-5">
-        <div className="arch relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden border border-line/20 shadow-soft lg:max-w-none">
-          <motion.div style={{ y }} className="absolute inset-[-10%]"><FoodImage src={s!.brand.aboutImage} name="Egusi Soup" className="h-full w-full" sizes="40vw" /></motion.div>
+        <div className="about-photo-frame relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-[2rem] border border-line/15 shadow-soft lg:max-w-none">
+          <motion.div style={{ y }} className="absolute inset-[-10%]"><FoodImage src={s!.brand.aboutImage || s!.brand.heroImage} name="White House Eatery dining room" className="h-full w-full" sizes="40vw" /></motion.div>
         </div>
       </div>
       <div className="lg:col-span-7 lg:pl-10">
-        <Reveal><p className="label !text-brass-ink">The kitchen</p></Reveal>
-        <Reveal delay={0.05}><h2 className="display-2">More than food, <em className="text-gradient accent-serif">it&apos;s an experience.</em></h2></Reveal>
-        <Reveal delay={0.1}><p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">Explore a changing menu of Nigerian meals, choose delivery or pickup, and see the full price before you order. We verify your transfer before the kitchen starts preparing your meal.</p></Reveal>
-        <Reveal delay={0.15}><Link href="/menu" className="btn btn-outline mt-5 text-sm">Discover the menu <Icon name="arrow" size={16} /></Link></Reveal>
-        <dl className="mt-8 grid max-w-xl grid-cols-3 gap-4 border-t border-line/20 pt-6 md:gap-6 md:pt-8">
-          {[[dishes, 'dishes on the menu', ''], [(data ?? []).length, 'menu sections', ''], [s!.store.prepMinutes, 'minutes, prep estimate', '~']].map(([n, l, p]) => (
-            <div key={String(l)}><dt className="font-display text-3xl text-accent md:text-4xl"><span>{p as string}</span><CountUp value={Number(n)} /></dt><dd className="mt-1 text-xs text-muted md:text-sm">{l}</dd></div>
+        <Reveal><p className="label !text-brass-ink">About us</p></Reveal>
+        <Reveal delay={0.05}><h2 className="display-2">More than a restaurant — <em className="text-gradient accent-serif">a place for good food and great vibes.</em></h2></Reveal>
+        <Reveal delay={0.1}><p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">At White House Eatery, we bring freshly prepared Nigerian favourites, easy online ordering and a warm welcome together around one table.</p></Reveal>
+        <div className="mt-6 grid max-w-2xl grid-cols-3 gap-2 sm:gap-3">
+          {[
+            ['dish', 'Quality food', 'Fresh and flavourful'],
+            ['spark', 'Friendly service', 'Here to make it easy'],
+            ['shield', 'Your satisfaction', 'Always our priority'],
+          ].map(([icon, title, detail]) => (
+            <div key={title} className="rounded-xl border border-line/10 bg-white/65 px-2 py-3 text-center sm:px-3 sm:py-4">
+              <Icon name={icon} size={19} className="mx-auto text-accent" />
+              <p className="mt-1.5 text-[11px] font-bold leading-tight sm:text-xs">{title}</p>
+              <p className="mt-1 text-[10px] leading-tight text-muted sm:text-[11px]">{detail}</p>
+            </div>
           ))}
-        </dl>
+        </div>
+        <Reveal delay={0.15}><Link href="/#why-us" className="btn btn-primary mt-5 !rounded-full text-sm">Learn more <Icon name="arrow" size={16} /></Link></Reveal>
       </div>
     </section>
   );

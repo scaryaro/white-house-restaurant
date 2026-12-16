@@ -3,7 +3,7 @@ const VERSION = 'wh-v2';
 const SHELL = `${VERSION}-shell`, RUNTIME = `${VERSION}-runtime`, STATIC = `${VERSION}-static`;
 // Only lightweight assets are precached. Pre-rendering / and /menu during install competes with
 // live traffic (it once delayed a login POST by ~20s), so those pages are cached at runtime instead.
-const PRECACHE = ['/offline', '/icons/photo_2026-12-13_22-07-32.jpg'];
+const PRECACHE = ['/offline', '/icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => Promise.allSettled(PRECACHE.map((u) => c.add(u)))).then(() => self.skipWaiting()));

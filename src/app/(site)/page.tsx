@@ -7,8 +7,8 @@ import { About, Gallery, HowItWorks, MenuTeaser, OrderBanner, Reviews, Visit, Wh
 
 export const revalidate = 30;
 export const metadata: Metadata = {
-  title: 'Nigerian Restaurant & Food Ordering',
-  description: 'Explore freshly prepared Nigerian meals at White House Restaurant. Order online for delivery or pickup and track your order.',
+  title: 'Nigerian Food & Dining',
+  description: 'Enjoy freshly prepared Nigerian meals at White House Eatery. Dine in or order online for delivery or pickup.',
   alternates: { canonical: '/' },
 };
 
@@ -18,7 +18,7 @@ export default async function Home() {
   const restaurant = {
     '@context': 'https://schema.org',
     '@type': 'Restaurant',
-    name: 'White House Restaurant',
+    name: 'White House Eatery',
     url: site,
     servesCuisine: ['Nigerian'],
     menu: `${site.replace(/\/$/, '')}/menu`,
@@ -27,11 +27,11 @@ export default async function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurant).replace(/</g, '\\u003c') }} />
       <Hero menu={menu} />
-      <Signature menu={menu} />
       <WhyChoose />
+      <Signature menu={menu} />
       <HowItWorks />
       <MenuTeaser menu={menu} />
-      <About menu={menu} />
+      <About />
       <Reviews />
       <Gallery menu={menu} />
       <OrderBanner />

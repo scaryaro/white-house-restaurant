@@ -10,20 +10,23 @@ const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://white-house-restaurant
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: { default: 'White House Restaurant | Nigerian Food Delivery & Pickup', template: '%s | White House Restaurant' },
-  description: 'Order freshly prepared Nigerian meals from White House Restaurant. Choose delivery or pickup, pay by bank transfer, and track your order.',
+  title: { default: 'White House Eatery | Nigerian Food & Dining', template: '%s | White House Eatery' },
+  description: 'Enjoy freshly prepared Nigerian meals at White House Eatery. Dine in or order for delivery or pickup.',
   keywords: ['Nigerian restaurant', 'Nigerian food ordering', 'fresh Nigerian meals', 'restaurant food delivery'],
-  applicationName: 'White House',
+  applicationName: 'White House Eatery',
   manifest: '/manifest.webmanifest',
-  appleWebApp: { capable: true, title: 'White House', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'Eatery', statusBarStyle: 'default' },
   icons: {
-    icon: [{ url: BRAND_IMAGE, sizes: `${BRAND_IMAGE_SIZE}x${BRAND_IMAGE_SIZE}`, type: 'image/jpeg' }],
+    icon: [
+      { url: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: BRAND_IMAGE, sizes: `${BRAND_IMAGE_SIZE}x${BRAND_IMAGE_SIZE}`, type: 'image/png' },
+    ],
     apple: BRAND_IMAGE,
   },
-  openGraph: { type: 'website', siteName: 'White House Restaurant', title: 'White House Restaurant', description: 'Fresh Nigerian meals for delivery or pickup. Order online and track your meal from the kitchen.', images: [{ url: BRAND_IMAGE, width: BRAND_IMAGE_SIZE, height: BRAND_IMAGE_SIZE }] },
-  twitter: { card: 'summary_large_image', title: 'White House Restaurant', images: [BRAND_IMAGE] },
+  openGraph: { type: 'website', siteName: 'White House Eatery', title: 'White House Eatery', description: 'Fresh Nigerian meals for delivery or pickup. Order online and track your meal from the kitchen.', images: [{ url: '/icons/og.png', width: 1200, height: 630 }] },
+  twitter: { card: 'summary_large_image', title: 'White House Eatery', images: ['/icons/og.png'] },
 };
-export const viewport: Viewport = { themeColor: '#173F35', width: 'device-width', initialScale: 1, viewportFit: 'cover', colorScheme: 'light' };
+export const viewport: Viewport = { themeColor: '#32150F', width: 'device-width', initialScale: 1, viewportFit: 'cover', colorScheme: 'light' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

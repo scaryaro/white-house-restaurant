@@ -5,7 +5,7 @@ import { Category } from '@/lib/types';
 
 export const metadata = {
   title: 'Nigerian Food Menu',
-  description: 'Browse Nigerian meals from White House Restaurant. Choose delivery or pickup and order online.',
+  description: 'Browse Nigerian meals from White House Eatery. Choose delivery or pickup and order online.',
   alternates: { canonical: '/menu' },
 };
 export const revalidate = 20;

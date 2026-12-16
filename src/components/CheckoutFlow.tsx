@@ -55,7 +55,7 @@ function Success({ code, phone, total }: { code: string; phone: string; total: s
   return (
     <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="relative mx-auto max-w-2xl overflow-hidden rounded-3xl border border-line/15 bg-surface px-5 py-10 text-center md:rounded-[2.2rem] md:px-12 md:py-14">
       {!reduced && Array.from({ length: 26 }, (_, i) => (
-        <motion.span key={i} aria-hidden="true" className="absolute left-1/2 top-24 h-2.5 w-2.5 rounded-sm" style={{ background: ['#173F35', '#D6B46A', '#D97745', '#102D27', '#252722'][i % 5] }}
+        <motion.span key={i} aria-hidden="true" className="absolute left-1/2 top-24 h-2.5 w-2.5 rounded-sm" style={{ background: ['#FFC229', '#4B2115', '#32150F', '#21110D', '#FFC229'][i % 5] }}
           initial={{ x: 0, y: 0, opacity: 1, rotate: 0 }} animate={{ x: Math.cos(i * 0.9) * (120 + (i % 5) * 50), y: Math.sin(i * 0.9) * (90 + (i % 4) * 40) + 80, opacity: 0, rotate: 300 }} transition={{ duration: 1.6 + (i % 5) * 0.15, ease: 'easeOut' }} />
       ))}
       <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...spring, delay: 0.2 }} className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-full bg-accent text-accent-ink md:h-20 md:w-20"><Icon name="check" size={32} /></motion.span>

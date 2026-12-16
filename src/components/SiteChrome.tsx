@@ -7,7 +7,6 @@ import { ReactNode, useState } from 'react';
 import { cartCount, useCart, useHydrated, useUI } from '@/lib/cart';
 import { useMoney, useSettings, todayHours } from '@/lib/hooks';
 import { to12h } from '@/lib/format';
-import { BRAND_IMAGE } from '@/lib/brand';
 import { Settings } from '@/lib/types';
 import { useMotionPref } from '@/lib/motion';
 import { CartDrawer } from './CartDrawer';
@@ -21,11 +20,15 @@ import { SupportLinks } from './SupportLinks';
 import { AssistantWidget } from './assistant/AssistantWidget';
 
 export function Logo({ className = '', logoImage }: { className?: string; logoImage?: string | null }) {
-  const image = logoImage || BRAND_IMAGE;
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
-      <Image src={image} alt="" width={44} height={44} unoptimized className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10" />
-      <span className="font-display text-[1.28rem] font-semibold leading-none tracking-tight sm:text-[1.45rem]">White House</span>
+      {logoImage ? <Image src={logoImage} alt="" width={44} height={44} unoptimized className="h-9 w-9 shrink-0 rounded-full object-cover sm:h-10 sm:w-10" /> : (
+        <svg viewBox="0 0 44 44" className="h-9 w-9 shrink-0 text-accent sm:h-10 sm:w-10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m4.5 20 17.5-14L39.5 20M10 17.5V38h24V17.5" />
+          <path d="M17 21v4m3-4v4m3-4v4m-3 0v10" />
+        </svg>
+      )}
+      <span className="flex flex-col leading-none"><span className="font-display text-[1.14rem] font-bold tracking-tight sm:text-[1.3rem]">White House</span><span className="mt-1 text-[9px] font-extrabold uppercase tracking-[.24em] text-brass sm:text-[10px]">Eatery</span></span>
     </span>
   );
 }
@@ -52,10 +55,10 @@ export function Header({ settings }: { settings: Settings }) {
   const links = [['/', 'Home'], ['/menu', 'Menu'], ['/#about', 'About us'], ['/#visit', 'Contact']];
   const mobileLinks = [...links, ['/track', 'Track order']];
   return (
-    <header className={`site-header fixed inset-x-0 top-0 z-50 border-b bg-white text-ink transition-[background-color,box-shadow,border-color] duration-500 ${scrolled ? 'border-line/20 shadow-[0_10px_30px_-22px_rgba(16,45,39,0.35)]' : 'border-line/10'}`}>
+    <header className={`site-header fixed inset-x-0 top-0 z-50 border-b text-ink transition-[background-color,box-shadow,border-color] duration-500 ${scrolled ? 'border-line/25 shadow-[0_12px_30px_-20px_rgba(15,8,5,0.65)]' : 'border-line/15'}`}>
       <AnnouncementBar s={settings} hidden={scrolled} />
       <div className={`mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-4 transition-all duration-500 sm:gap-4 sm:px-5 md:gap-8 md:px-10 ${scrolled ? 'py-2' : 'py-2.5 md:py-3.5'}`}>
-        <Link href="/" aria-label="White House home" className="text-ink"><Logo logoImage={BRAND_IMAGE} /></Link>
+        <Link href="/" aria-label="White House Eatery home" className="text-ink"><Logo logoImage={settings.brand.logoImage} /></Link>
         <nav aria-label="Main" className="hidden items-center gap-1 rounded-full border border-line/10 bg-bg p-1 text-[13px] font-semibold lg:flex">
           {links.map(([h, l]) => <Link key={h} href={h} aria-current={path === h ? 'page' : undefined}
             className={`rounded-full px-3 py-2.5 transition-colors xl:px-4 ${path === h ? 'bg-accent text-accent-ink' : 'text-muted hover:bg-line/10 hover:text-ink'}`}>{l}</Link>)}
@@ -106,7 +109,7 @@ export function Footer({ settings }: { settings: Settings }) {
       <div className="mx-auto max-w-[1400px] px-5 pt-14 md:px-10 md:pt-20">
         <div className="grid gap-12 border-b border-line/10 pb-12 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-5">
-            <Logo logoImage={BRAND_IMAGE} className="text-ink" />
+            <Logo logoImage={settings.brand.logoImage} className="text-ink" />
             <p className="mt-8 max-w-lg font-display text-3xl font-bold leading-tight md:text-4xl">{settings.brand.tagline || 'A table, a house, a welcome.'}</p>
             <p className="mt-4 max-w-md text-sm leading-6 text-muted">Pay by bank transfer at checkout, upload your proof, and we start cooking once it is verified.</p>
           </div>
@@ -137,9 +140,9 @@ export function Footer({ settings }: { settings: Settings }) {
           </nav>
         </div>
       </div>
-      <div aria-hidden="true" className="select-none whitespace-nowrap text-center font-display font-extrabold leading-[0.8] tracking-tightest text-transparent" style={{ fontSize: 'clamp(2.4rem, 11vw, 7rem)', WebkitTextStroke: '1px rgb(var(--brass) / .22)' }}>WHITE HOUSE</div>
+      <div aria-hidden="true" className="select-none whitespace-nowrap text-center font-display font-extrabold leading-[0.8] tracking-tightest text-transparent" style={{ fontSize: 'clamp(2.4rem, 11vw, 7rem)', WebkitTextStroke: '1px rgb(var(--brass) / .22)' }}>WHITE HOUSE EATERY</div>
       <div className="mx-auto flex max-w-[1400px] flex-col gap-2 border-t border-line/10 px-5 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between md:px-10">
-        <p>© {new Date().getFullYear()} White House. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} White House Eatery. All rights reserved.</p>
         <p>Delivery · Pickup · Bank transfer</p>
       </div>
     </footer>
