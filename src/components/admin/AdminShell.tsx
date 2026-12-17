@@ -10,6 +10,7 @@ import { STATUS_LABEL } from '@/lib/format';
 import { useMoney, useSettings } from '@/lib/hooks';
 import { spring, useMotionPref } from '@/lib/motion';
 import { connectSocket } from '@/lib/socket';
+import { useVoiceCallStore } from '@/lib/voice-call';
 import { OrderSummary } from '@/lib/types';
 import { Icon } from '../Icon';
 import { Logo } from '../SiteChrome';
@@ -76,6 +77,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         .then((r) => cb({ token: r.token }))
         .catch(() => { setLive(false); cb({ token: 'invalid' }); scheduleReconnect(); });
     });
+    useVoiceCallStore.getState().bindStaffSocket(s);
     s.on('connect', () => { if (retry) clearTimeout(retry); setLive(false); });
     s.on('admin:ready', () => setLive(true));
     s.on('disconnect', (reason) => { setLive(false); if (reason === 'io server disconnect') scheduleReconnect(); });
@@ -100,7 +102,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
     s.on('assistant:message', (event: { conversationId?: string }) => {
       if (event?.conversationId) qc.invalidateQueries({ queryKey: ['assistant'] });
     });
-    return () => { if (retry) clearTimeout(retry); s.disconnect(); };
+    s.on('assistant:call:incoming', (event: { callId?: string }) => {
+      toast.order('Incoming customer call', 'Answer from the admin dashboard while the call is ringing.');
+      if (useLive.getState().soundOn) chime();
+      if (useLive.getState().desktopNotifications) notifyDesktop('Incoming customer call', 'Open the admin dashboard to answer.', { tag: `call-${event.callId || 'incoming'}`, href: '/admin/inbox' });
+    });
+    return () => { if (retry) clearTimeout(retry); useVoiceCallStore.getState().unbindStaffSocket(s); s.disconnect(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me.data?.id]);
 

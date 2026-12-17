@@ -5,6 +5,7 @@ import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useReduced } from '@/lib/motion';
 import { Settings } from '@/lib/types';
+import { useVoiceCallStore } from '@/lib/voice-call';
 import { Icon } from '../Icon';
 import { SupportLinks } from '../SupportLinks';
 import { Dialog, Textarea } from '../ui';
@@ -39,6 +40,8 @@ export function AssistantWidget({ settings }: { settings: Settings }) {
   const [phone, setPhone] = useState('');
   const [paymentStep, setPaymentStep] = useState(false);
   const [triggerOverlapsControl, setTriggerOverlapsControl] = useState(false);
+  const voicePhase = useVoiceCallStore((state) => state.phase);
+  const startCustomerCall = useVoiceCallStore((state) => state.startCustomerCall);
   const endRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -206,6 +209,11 @@ export function AssistantWidget({ settings }: { settings: Settings }) {
       <Dialog open={open} onClose={() => setOpen(false)} title="Chat with White House" variant="bottom" width="max-w-xl"
         footer={(
           <div className="space-y-3">
+            <button type="button" onClick={() => { if (session) void startCustomerCall(session); }} disabled={loading || !session || voicePhase !== 'idle'}
+              className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-accent/35 bg-accent/10 px-4 text-left transition-colors hover:bg-accent/15 disabled:opacity-50">
+              <span className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-full bg-accent text-accent-ink"><Icon name="phone" size={18} /></span><span><span className="block font-bold text-ink">{voicePhase === 'idle' ? 'Call White House' : 'Call in progress'}</span><span className="block text-xs text-muted">Speak with a team member on this website</span></span></span>
+              <Icon name="arrow" size={18} className="shrink-0 text-accent" />
+            </button>
             <button type="button" onClick={onTalkToPerson} disabled={sending || loading || !session}
               className="inline-flex min-h-10 items-center gap-2 rounded-full border border-accent/35 px-4 text-sm font-bold text-accent transition-colors hover:bg-accent/10 disabled:opacity-50">
               <Icon name="users" size={17} />Talk to a person
@@ -220,7 +228,7 @@ export function AssistantWidget({ settings }: { settings: Settings }) {
                 {sending ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-bg border-t-transparent" aria-hidden="true" /> : <Icon name="arrow" size={20} />}
               </button>
             </form>
-            <SupportLinks settings={settings} heading="Prefer to speak directly?" headingClassName="text-xs font-semibold text-muted" callLabel="Call White House" prominentCall className="text-xs text-muted" />
+            <SupportLinks settings={settings} heading="Other ways to reach us" headingClassName="text-xs font-semibold text-muted" showPhone={false} className="text-xs text-muted" />
           </div>
         )}>
         <div className="space-y-4 pb-2">

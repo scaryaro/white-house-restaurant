@@ -4,6 +4,7 @@ import { MotionConfig } from 'framer-motion';
 import { ReactNode, useEffect, useState } from 'react';
 import { useMotionPref, useReduced } from '@/lib/motion';
 import { Toaster } from './ui';
+import { VoiceCallLayer } from './VoiceCallLayer';
 
 function MotionFlag({ children }: { children: ReactNode }) {
   const reduced = useReduced();
@@ -28,7 +29,7 @@ export function Providers({ children }: { children: ReactNode }) {
   }, []);
   return (
     <QueryClientProvider client={qc}>
-      <MotionFlag>{children}<Toaster /></MotionFlag>
+      <MotionFlag>{children}<Toaster /><VoiceCallLayer /></MotionFlag>
     </QueryClientProvider>
   );
 }
