@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ReactNode, useState } from 'react';
+import { BRAND_IMAGE } from '@/lib/brand';
 import { cartCount, useCart, useHydrated, useUI } from '@/lib/cart';
 import { useMoney, useSettings, todayHours } from '@/lib/hooks';
 import { to12h } from '@/lib/format';
@@ -22,12 +23,7 @@ import { AssistantWidget } from './assistant/AssistantWidget';
 export function Logo({ className = '', logoImage }: { className?: string; logoImage?: string | null }) {
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
-      {logoImage ? <Image src={logoImage} alt="" width={44} height={44} unoptimized className="h-9 w-9 shrink-0 rounded-full object-cover sm:h-10 sm:w-10" /> : (
-        <svg viewBox="0 0 44 44" className="h-9 w-9 shrink-0 text-accent sm:h-10 sm:w-10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m4.5 20 17.5-14L39.5 20M10 17.5V38h24V17.5" />
-          <path d="M17 21v4m3-4v4m3-4v4m-3 0v10" />
-        </svg>
-      )}
+      <Image src={logoImage || BRAND_IMAGE} alt="" width={44} height={44} unoptimized className="h-9 w-9 shrink-0 rounded-full object-cover sm:h-10 sm:w-10" />
       <span className="flex flex-col leading-none"><span className="font-display text-[1.14rem] font-bold tracking-tight sm:text-[1.3rem]">White House</span><span className="mt-1 text-[9px] font-extrabold uppercase tracking-[.24em] text-brass sm:text-[10px]">Eatery</span></span>
     </span>
   );

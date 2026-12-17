@@ -13,9 +13,9 @@ export const metadata: Metadata = {
   title: { default: 'White House Eatery | Nigerian Food & Dining', template: '%s | White House Eatery' },
   description: 'Enjoy freshly prepared Nigerian meals at White House Eatery. Dine in or order for delivery or pickup.',
   keywords: ['Nigerian restaurant', 'Nigerian food ordering', 'fresh Nigerian meals', 'restaurant food delivery'],
-  applicationName: 'White House Eatery',
+  applicationName: 'White House',
   manifest: '/manifest.webmanifest',
-  appleWebApp: { capable: true, title: 'Eatery', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'White House', statusBarStyle: 'default' },
   icons: {
     icon: [
       { url: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' },

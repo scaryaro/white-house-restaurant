@@ -1,5 +1,5 @@
 /* White House service worker: offline fallback + menu caching. Never touches admin, POSTs or order APIs. */
-const VERSION = 'wh-v2';
+const VERSION = 'wh-v3';
 const SHELL = `${VERSION}-shell`, RUNTIME = `${VERSION}-runtime`, STATIC = `${VERSION}-static`;
 // Only lightweight assets are precached. Pre-rendering / and /menu during install competes with
 // live traffic (it once delayed a login POST by ~20s), so those pages are cached at runtime instead.

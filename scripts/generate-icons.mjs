@@ -1,5 +1,5 @@
-// Generates the PWA icons, favicon, Apple touch icon and Open Graph card.
-// Run with `npm run icons` after changing the brand mark.
+// Build the app icons and social preview from the supplied White House badge.
+// Run with `npm run icons` after replacing the source badge image.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,38 +8,29 @@ import sharp from 'sharp';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const icons = join(root, 'public', 'icons');
 const appDir = join(root, 'src', 'app');
-const CHOCOLATE = '#32150F';
-const COFFEE = '#4B2115';
-const CREAM = '#FFF5E9';
-const GOLD = '#FFC229';
+const source = join(icons, 'photo_2026-12-13_22-07-32.jpg');
 
-const mark = (stroke = 24, inner = 18, base = 24) => `
-  <path d="M90 218 256 84l166 134v208H90z" fill="none" stroke="${GOLD}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M218 224v62m38-62v62m38-62v62m-38 0v130" fill="none" stroke="${CREAM}" stroke-width="${inner}" stroke-linecap="round"/>
-  <path d="M148 426h216" fill="none" stroke="${GOLD}" stroke-width="${base}" stroke-linecap="round"/>
-`;
+async function brandImage(size) {
+  return sharp(source).rotate().resize(size, size, { fit: 'cover' }).png({ compressionLevel: 9 }).toBuffer();
+}
 
-function iconSvg({ source = 512, rounded = false, maskable = false, simplified = false } = {}) {
-  const scale = maskable ? 0.84 : 1;
-  const radius = rounded ? 72 : 0;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${source}" height="${source}" viewBox="0 0 512 512">
+function ogSvg() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${CHOCOLATE}"/><stop offset="1" stop-color="${COFFEE}"/>
-    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#760B18"/><stop offset="1" stop-color="#3A080D"/></linearGradient>
+    <pattern id="texture" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 12 48 0M-12 48 48 24" fill="none" stroke="#FFF5E9" stroke-opacity=".035"/></pattern>
   </defs>
-  <rect width="512" height="512" rx="${radius}" fill="url(#bg)"/>
-  <g transform="translate(256 256) scale(${scale}) translate(-256 -256)" ${simplified ? 'opacity="1"' : ''}>
-    ${mark(simplified ? 38 : 30, simplified ? 22 : 16, simplified ? 34 : 28)}
-  </g>
-</svg>`;
+  <rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#texture)"/>
+  <text x="76" y="124" fill="#E3A22B" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="5">WHITE HOUSE</text>
+  <text x="76" y="260" fill="#FFF5E9" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="700">Good Food.</text>
+  <text x="76" y="350" fill="#FFF5E9" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="700">Good Mood.</text>
+  <path d="M76 394h470" stroke="#E3A22B" stroke-opacity=".65" stroke-width="2"/>
+  <text x="76" y="450" fill="#FFF5E9" fill-opacity=".88" font-family="Arial, Helvetica, sans-serif" font-size="25">Fresh Nigerian favourites, made for the table.</text>
+  <text x="76" y="510" fill="#E3A22B" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="2">RESTAURANT · DELIVERY · PICKUP</text>
+  </svg>`;
 }
 
-async function render(svg, size) {
-  return sharp(Buffer.from(svg)).resize(size, size, { fit: 'fill' }).png({ compressionLevel: 9 }).toBuffer();
-}
-
-// Minimal ICO writer that embeds PNG frames (supported by every current browser).
+// Minimal ICO writer that embeds PNG frames (supported by current browsers).
 function ico(frames) {
   const header = Buffer.alloc(6);
   header.writeUInt16LE(0, 0); header.writeUInt16LE(1, 2); header.writeUInt16LE(frames.length, 4);
@@ -55,51 +46,19 @@ function ico(frames) {
   return Buffer.concat([header, ...entries, ...frames.map((f) => f.data)]);
 }
 
-function ogSvg() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${CHOCOLATE}"/><stop offset="1" stop-color="${COFFEE}"/>
-    </linearGradient>
-    <pattern id="lines" width="52" height="52" patternUnits="userSpaceOnUse">
-    <path d="M52 0H0V52" fill="none" stroke="${CREAM}" stroke-opacity=".045" stroke-width="1"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#lines)"/>
-  <circle cx="900" cy="315" r="238" fill="none" stroke="${GOLD}" stroke-opacity=".22" stroke-width="1.5"/>
-  <g transform="translate(900 315) scale(1.16) translate(-256 -256)" opacity=".97">
-    ${mark(26, 14, 24)}
-  </g>
-  <text x="80" y="142" fill="${GOLD}" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" letter-spacing="6.5">WHITE HOUSE EATERY</text>
-  <text x="80" y="262" fill="${CREAM}" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="700">Great food.</text>
-  <text x="80" y="348" fill="${CREAM}" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="700">Sweet moments.</text>
-  <text x="80" y="430" fill="${GOLD}" font-family="Georgia, 'Times New Roman', serif" font-size="50" font-style="italic">Fresh from our kitchen.</text>
-  <path d="M80 474h560" stroke="${CREAM}" stroke-opacity=".18" stroke-width="1"/>
-  <text x="80" y="522" fill="${CREAM}" fill-opacity=".78" font-family="Arial, Helvetica, sans-serif" font-size="23" letter-spacing=".6">Nigerian kitchen · Delivery or pickup · Pay by transfer</text>
-  <text x="80" y="568" fill="${GOLD}" fill-opacity=".9" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="4">WHITE HOUSE EATERY</text>
-</svg>`;
-}
-
 await mkdir(icons, { recursive: true });
-
-const square = iconSvg();
-const maskable = iconSvg({ maskable: true });
-const touch = iconSvg();
-const small = iconSvg({ rounded: true, simplified: true });
-
 const outputs = [
-  ['icon-192.png', await render(square, 192)],
-  ['icon-512.png', await render(square, 512)],
-  ['maskable-512.png', await render(maskable, 512)],
-  ['apple-touch-icon.png', await render(touch, 180)],
-  ['favicon-16.png', await render(small, 16)],
-  ['favicon-32.png', await render(small, 32)],
-  ['og.png', await sharp(Buffer.from(ogSvg())).png({ compressionLevel: 9 }).toBuffer()],
+  ['icon-192.png', await brandImage(192)],
+  ['icon-512.png', await brandImage(512)],
+  ['maskable-512.png', await brandImage(512)],
+  ['apple-touch-icon.png', await brandImage(180)],
+  ['favicon-16.png', await brandImage(16)],
+  ['favicon-32.png', await brandImage(32)],
+  ['og.png', await sharp(Buffer.from(ogSvg())).composite([{ input: await brandImage(440), left: 700, top: 95 }]).png({ compressionLevel: 9 }).toBuffer()],
 ];
 for (const [name, data] of outputs) await writeFile(join(icons, name), data);
 
-const frames = await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await render(small, size) })));
+const frames = await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await brandImage(size) })));
 await writeFile(join(appDir, 'favicon.ico'), ico(frames));
 
-console.log(`wrote ${outputs.length} icons + favicon.ico`);
+console.log(`wrote ${outputs.length} brand assets + favicon.ico`);
