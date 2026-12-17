@@ -11,7 +11,7 @@ const appDir = join(root, 'src', 'app');
 const source = join(icons, 'photo_2026-12-13_22-07-32.jpg');
 
 async function brandImage(size) {
-  return sharp(source).rotate().resize(size, size, { fit: 'cover' }).png({ compressionLevel: 9 }).toBuffer();
+  return sharp(source).rotate().resize(size, size, { fit: 'cover' }).ensureAlpha().png({ compressionLevel: 9 }).toBuffer();
 }
 
 function ogSvg() {
