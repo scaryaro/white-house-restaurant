@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { api, ApiError, upload } from '@/lib/api';
 import { dateTime, normalizePhone, STATUS_LABEL } from '@/lib/format';
+import { notifyDesktop } from '@/lib/admin';
 import { useMoney, useSettings } from '@/lib/hooks';
 import { ease, spring } from '@/lib/motion';
 import { connectSocket } from '@/lib/socket';
@@ -46,7 +47,7 @@ function Timeline({ o }: { o: TrackOrder }) {
             <div className="pt-1.5"><p className={`font-bold ${reached ? 'text-ink' : 'text-muted'}`}>{label}</p>
               {reached && at(s) && <p className="tnum text-xs text-muted">{dateTime(at(s)!)}</p>}
               {current && COPY[s] && <p className="mt-1 text-sm text-muted">{COPY[s]}</p>}
-              {current && s === 'READY' && <p className="mt-1 text-sm text-muted">{o.fulfillment === 'DELIVERY' ? 'Your rider is on the way.' : 'Come collect it. It is waiting for you.'}</p>}
+              {current && s === 'READY' && <p className="mt-1 text-sm text-muted">{o.fulfillment === 'DELIVERY' ? 'Your rider is on the way.' : 'Your order is ready for collection. Please come pick it up.'}</p>}
             </div>
           </li>
         );
@@ -64,12 +65,21 @@ export function TrackView() {
   const [phone, setPhone] = useState(params.get('phone') || '');
   const [active, setActive] = useState<{ code: string; phone: string } | null>(null);
   const [live, setLive] = useState(false);
+  const [notificationsSupported, setNotificationsSupported] = useState(false);
+  const [notificationPermission, setNotificationPermission] = useState<NotificationPermission>('default');
   const [proof, setProof] = useState<File | null>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [cancellationReason, setCancellationReason] = useState('');
   const [requestingCancellation, setRequestingCancellation] = useState(false);
   const sock = useRef<ReturnType<typeof connectSocket> | null>(null);
+  const lastStatus = useRef<{ identity: string; status: TrackOrder['status'] } | null>(null);
+
+  useEffect(() => {
+    const supported = typeof window !== 'undefined' && 'Notification' in window;
+    setNotificationsSupported(supported);
+    if (supported) setNotificationPermission(Notification.permission);
+  }, []);
 
   useEffect(() => { setCancellationReason(''); }, [active?.code, active?.phone]);
 
@@ -88,10 +98,28 @@ export function TrackView() {
 
   useEffect(() => {
     if (!active || !q.data) return;
+    const identity = `${active.code}:${active.phone}`;
+    const previous = lastStatus.current;
+    lastStatus.current = { identity, status: q.data.status };
+    if (previous?.identity === identity && previous.status !== 'READY' && q.data.status === 'READY') {
+      const title = q.data.fulfillment === 'DELIVERY' ? 'Your order is on its way' : 'Your order is ready for collection';
+      const message = q.data.fulfillment === 'DELIVERY' ? 'Your White House order has left the kitchen.' : 'Please come pick it up at White House Restaurant.';
+      toast.ok(title, message);
+      notifyDesktop(title, message, { tag: `ready-${q.data.code}` });
+    }
+  }, [active?.code, active?.phone, q.data?.status]);
+
+  useEffect(() => {
+    if (!active || !q.data) return;
     const s = connectSocket(); sock.current = s;
     s.on('connect', () => s.emit('track', active, (r: { ok: boolean }) => setLive(!!r?.ok)));
     s.on('disconnect', () => setLive(false));
-    s.on('order:update', (o: TrackOrder) => { qc.setQueryData(key, o); toast.info(`Order ${o.code}: ${STATUS_LABEL[o.status]}`); });
+    s.on('order:update', (o: TrackOrder) => {
+      qc.setQueryData(key, o);
+      if (o.status !== 'READY') {
+        toast.info(`Order ${o.code}: ${STATUS_LABEL[o.status]}`);
+      }
+    });
     return () => { s.disconnect(); setLive(false); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active?.code, active?.phone, !!q.data]);
@@ -124,6 +152,14 @@ export function TrackView() {
     } finally { setRequestingCancellation(false); }
   };
 
+  const enableNotifications = async () => {
+    if (!notificationsSupported) return;
+    const permission = await Notification.requestPermission();
+    setNotificationPermission(permission);
+    if (permission === 'granted') toast.ok('Order notifications enabled', 'We will alert you when this order is ready.');
+    else toast.info('Notifications are blocked', 'Allow them for this site in your browser settings.');
+  };
+
   const o = q.data;
   const err = q.error as ApiError | null;
   return (
@@ -145,6 +181,8 @@ export function TrackView() {
               <div><p className="label !mb-0">Order</p><p className="tnum font-display text-2xl md:text-3xl">{o.code}</p></div>
               <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold ${live ? 'bg-accent/15 text-accent' : 'bg-line/10'}`}><span className={`h-2 w-2 rounded-full ${live ? 'bg-accent animate-pulseRing' : 'bg-muted'}`} />{live ? 'Live' : 'Updating every 15s'}</span>
             </div>
+            {notificationsSupported && notificationPermission === 'default' && <button type="button" onClick={enableNotifications} className="mb-5 inline-flex min-h-10 items-center rounded-full border border-line/20 px-4 text-sm font-bold transition-colors hover:border-accent hover:bg-accent/10">Turn on order notifications</button>}
+            {o.status === 'READY' && o.fulfillment === 'PICKUP' && <div role="status" className="mb-6 rounded-2xl border border-accent/30 bg-accent/10 p-5"><p className="font-display text-2xl text-accent">Your order is ready for collection</p><p className="mt-1 text-sm text-muted">Please come pick it up at White House Restaurant.</p></div>}
             {o.status === 'PAYMENT_REJECTED' ? (
               <div className="space-y-5">
                 <div className="rounded-2xl bg-danger/10 p-5"><p className="flex items-center gap-2 font-bold text-danger"><Icon name="alert" /> We could not verify your payment</p>

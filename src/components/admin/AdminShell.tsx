@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { ReactNode, useEffect, useState } from 'react';
 import { api, ApiError } from '@/lib/api';
-import { can, chime, useLive, useMe, useTheme } from '@/lib/admin';
+import { can, chime, notifyDesktop, useLive, useMe, useTheme } from '@/lib/admin';
 import { STATUS_LABEL } from '@/lib/format';
 import { useMoney, useSettings } from '@/lib/hooks';
 import { spring, useMotionPref } from '@/lib/motion';
@@ -54,23 +54,38 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const { theme, toggle } = useTheme();
   const reduce = useMotionPref((s) => s.userReduce);
   const setReduce = useMotionPref((s) => s.set);
-  const { soundOn, setSound } = useLive();
+  const { soundOn, setSound, desktopNotifications, setDesktopNotifications, newIds } = useLive();
   const [account, setAccount] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   const [live, setLive] = useState(false);
+  const newOrderCount = newIds.length;
 
   useEffect(() => { if (me.error && (me.error as ApiError).status === 401) router.replace('/admin/login'); }, [me.error, router]);
   useEffect(() => setNavOpen(false), [path]);
 
   useEffect(() => {
     if (!me.data) return;
-    const s = connectSocket((cb) => { api<{ token: string }>('/admin/auth/socket-token').then((r) => cb({ token: r.token })).catch(() => cb({})); });
-    s.on('connect', () => setLive(true)); s.on('disconnect', () => setLive(false));
+    let retry: ReturnType<typeof setTimeout> | undefined;
+    let s: ReturnType<typeof connectSocket>;
+    const scheduleReconnect = () => {
+      if (retry) clearTimeout(retry);
+      retry = setTimeout(() => s.connect(), 5000);
+    };
+    s = connectSocket((cb) => {
+      api<{ token: string }>('/admin/auth/socket-token')
+        .then((r) => cb({ token: r.token }))
+        .catch(() => { setLive(false); cb({ token: 'invalid' }); scheduleReconnect(); });
+    });
+    s.on('connect', () => { if (retry) clearTimeout(retry); setLive(false); });
+    s.on('admin:ready', () => setLive(true));
+    s.on('disconnect', (reason) => { setLive(false); if (reason === 'io server disconnect') scheduleReconnect(); });
+    s.on('connect_error', () => { setLive(false); });
     const refresh = () => { qc.invalidateQueries({ queryKey: ['orders'] }); qc.invalidateQueries({ queryKey: ['overview'] }); };
     s.on('order:new', (o: OrderSummary) => {
       refresh(); useLive.getState().mark(o.id);
       toast.order(`New order ${o.code}`, `${o.customerName} · ${fmt(o.totalMinor)} · awaiting payment check`);
       if (useLive.getState().soundOn) chime();
+      if (useLive.getState().desktopNotifications) notifyDesktop(`New order ${o.code}`, `${o.customerName} · ${fmt(o.totalMinor)}`, { tag: `order-${o.id}`, href: '/admin/orders' });
     });
     s.on('order:updated', (o: OrderSummary) => { refresh(); qc.invalidateQueries({ queryKey: ['order', o.id] }); });
     s.on('assistant:handoff', (event: { conversationId?: string; reason?: string; status?: string }) => {
@@ -80,11 +95,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
       const reason = event.reason?.replace(/_/g, ' ');
       toast.order('Customer needs a person', reason ? `Reason: ${reason}` : 'A conversation is waiting in the assistant inbox.');
       if (useLive.getState().soundOn) chime();
+      if (useLive.getState().desktopNotifications) notifyDesktop('Customer needs a person', event.reason?.replace(/_/g, ' ') || 'A conversation is waiting in the assistant inbox.', { tag: `assistant-${event.conversationId}`, href: '/admin/inbox' });
     });
     s.on('assistant:message', (event: { conversationId?: string }) => {
       if (event?.conversationId) qc.invalidateQueries({ queryKey: ['assistant'] });
     });
-    return () => { s.disconnect(); };
+    return () => { if (retry) clearTimeout(retry); s.disconnect(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me.data?.id]);
 
@@ -102,12 +118,20 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <Link key={n.href} href={n.href} aria-current={on ? 'page' : undefined} className={`relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-bold transition-colors ${on ? 'text-accent-ink' : 'text-muted hover:text-ink'}`}>
               {on && <motion.span layoutId="nav-pill" transition={spring} className="absolute inset-0 rounded-xl bg-accent" />}
               <Icon name={n.icon} size={19} className="relative" /><span className="relative">{n.label}</span>
+              {n.href === '/admin/orders' && newOrderCount > 0 && <span aria-label={`${newOrderCount} new orders`} className="relative ml-auto min-w-5 rounded-full bg-danger px-1.5 py-0.5 text-center text-[10px] font-extrabold leading-4 text-white">{newOrderCount > 99 ? '99+' : newOrderCount}</span>}
             </Link>
           );
         })}
       </nav>
       <div className="space-y-4 border-t border-line/10 p-5 text-sm">
         <label className="flex items-center justify-between"><span className="text-muted">New-order sound</span><Switch checked={soundOn} onChange={(v) => { setSound(v); if (v) chime(); }} label="New order sound" /></label>
+        <label className="flex items-center justify-between"><span className="text-muted">Desktop notifications</span><Switch checked={desktopNotifications} onChange={async (enabled) => {
+          if (!enabled) { setDesktopNotifications(false); return; }
+          if (!('Notification' in window)) { toast.info('Desktop notifications are not supported by this browser.'); return; }
+          const permission = Notification.permission === 'default' ? await Notification.requestPermission() : Notification.permission;
+          if (permission === 'granted') { setDesktopNotifications(true); toast.ok('Desktop notifications enabled'); }
+          else toast.info('Allow notifications for this site in your browser settings.');
+        }} label="Desktop notifications" /></label>
         <label className="flex items-center justify-between"><span className="text-muted">Reduce motion</span><Switch checked={reduce} onChange={setReduce} label="Reduce motion" /></label>
         <button onClick={toggle} className="flex w-full items-center justify-between text-muted hover:text-ink"><span>{theme === 'dark' ? 'Light' : 'Dark'} theme</span><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18} /></button>
         <div className="flex items-center gap-3 border-t border-line/10 pt-4">

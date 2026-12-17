@@ -220,7 +220,7 @@ export function AssistantWidget({ settings }: { settings: Settings }) {
                 {sending ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-bg border-t-transparent" aria-hidden="true" /> : <Icon name="arrow" size={20} />}
               </button>
             </form>
-            <SupportLinks settings={settings} heading="Need a person?" headingClassName="sr-only" className="text-xs text-muted" />
+            <SupportLinks settings={settings} heading="Prefer to speak directly?" headingClassName="text-xs font-semibold text-muted" callLabel="Call White House" prominentCall className="text-xs text-muted" />
           </div>
         )}>
         <div className="space-y-4 pb-2">

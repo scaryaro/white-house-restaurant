@@ -124,7 +124,7 @@ export function OrdersPage() {
         <div className="overflow-x-auto rounded-3xl border border-line/10 bg-surface/80 backdrop-blur-xl"><table className="w-full min-w-[780px] text-left text-sm">
           <thead className="text-xs uppercase tracking-wider text-muted"><tr>{['Order', 'Customer', 'Type', 'Items', 'Total', 'Status', 'Placed'].map((h) => <th key={h} scope="col" className="px-5 py-4 font-bold">{h}</th>)}</tr></thead>
           <tbody>{orders.map((o) => (
-            <motion.tr key={o.id} layout onClick={() => setOpenId(o.id)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setOpenId(o.id)} className={`cursor-pointer border-t border-line/10 hover:bg-line/10 ${newIds.includes(o.id) ? 'newflash' : ''}`}>
+            <motion.tr key={o.id} layout onClick={() => { setOpenId(o.id); useLive.getState().unmark(o.id); }} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') { setOpenId(o.id); useLive.getState().unmark(o.id); } }} className={`cursor-pointer border-t border-line/10 hover:bg-line/10 ${newIds.includes(o.id) ? 'newflash' : ''}`}>
               <td className="tnum px-5 py-3.5 font-bold">{o.code}</td><td className="px-5 py-3.5">{o.customerName}<span className="block text-xs text-muted">{o.phone}</span></td><td className="px-5 py-3.5">{o.fulfillment === 'DELIVERY' ? 'Delivery' : 'Pickup'}</td><td className="tnum px-5 py-3.5">{o.itemCount}</td><td className="tnum px-5 py-3.5 font-bold">{fmt(o.totalMinor)}</td>
               <td className="px-5 py-3.5"><Badge tone={STATUS_TONE[o.status]}>{STATUS_LABEL[o.status]}</Badge></td><td className="tnum px-5 py-3.5 text-muted">{timeAgo(o.createdAt)}</td></motion.tr>))}
           </tbody></table>{orders.length === 0 && <p className="p-10 text-center text-muted">No orders match.</p>}</div>

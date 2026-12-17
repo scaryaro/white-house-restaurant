@@ -23,16 +23,33 @@ export const useLive = create<{
   newIds: string[]; mark: (id: string) => void; unmark: (id: string) => void;
   assistantIds: string[]; markAssistant: (id: string) => void; unmarkAssistant: (id: string) => void;
   soundOn: boolean; setSound: (v: boolean) => void;
+  desktopNotifications: boolean; setDesktopNotifications: (v: boolean) => void;
 }>()(
   persist((set) => ({
-    newIds: [], assistantIds: [], soundOn: true,
-    mark: (id) => { set((s) => ({ newIds: [...s.newIds, id] })); setTimeout(() => set((s) => ({ newIds: s.newIds.filter((x) => x !== id) })), 12000); },
+    newIds: [], assistantIds: [], soundOn: true, desktopNotifications: false,
+    mark: (id) => set((s) => ({ newIds: s.newIds.includes(id) ? s.newIds : [...s.newIds, id] })),
     unmark: (id) => set((s) => ({ newIds: s.newIds.filter((x) => x !== id) })),
     markAssistant: (id) => { set((s) => ({ assistantIds: [...new Set([...s.assistantIds, id])] })); setTimeout(() => set((s) => ({ assistantIds: s.assistantIds.filter((x) => x !== id) })), 20000); },
     unmarkAssistant: (id) => set((s) => ({ assistantIds: s.assistantIds.filter((x) => x !== id) })),
     setSound: (soundOn) => set({ soundOn }),
-  }), { name: 'wh-admin-live', partialize: (s) => ({ soundOn: s.soundOn }) }),
+    setDesktopNotifications: (desktopNotifications) => set({ desktopNotifications }),
+  }), { name: 'wh-admin-live', partialize: (s) => ({ soundOn: s.soundOn, desktopNotifications: s.desktopNotifications, newIds: s.newIds }) }),
 );
+
+export function notifyDesktop(title: string, body: string, options: { tag?: string; href?: string } = {}) {
+  if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') return false;
+  try {
+    const notice = new Notification(title, { body, icon: '/icons/icon-192.png', tag: options.tag });
+    notice.onclick = () => {
+      window.focus();
+      if (options.href) window.location.assign(options.href);
+      notice.close();
+    };
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 let ctx: AudioContext | null = null;
 /** Two-note chime generated with WebAudio (no asset to load). */
